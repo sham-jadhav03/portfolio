@@ -25,7 +25,8 @@ Deploy the contents of `dist/` to a static host. The build script renders the sa
 
 ## Edit content
 
-- Update résumé, social and contact links in `src/data/profile.ts`.
+- Replace `public/Ghansham-Jadhav-Resume.pdf` to update the résumé preview and download. The header, keyboard menu, Experience and Contact all use `RESUME_URL` in `src/data/profile.ts`.
+- Edit the internship and open-source contributions in `src/pages/Experience.tsx`. Keep the LinkedIn address in `index.html` in sync with `src/data/profile.ts`.
 - Edit the grid, summaries, case studies, source links and demos in `src/data/projects.ts`. The four illustrated covers share `public/projects.webp`. Projects without a cover use a compact row.
 - The introduction and technology strip live in `src/pages/Home.tsx`. Skills are in `ToolKit.tsx`, and education, certification and leadership are in `About.tsx`.
 - Update the production origin in `index.html`, `public/sitemap.xml` and `public/robots.txt` when changing domains.

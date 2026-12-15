@@ -81,7 +81,8 @@ export default function Layout({ children }: { children: ReactNode }) {
           <Brand />
           <div className="header-actions">
             <ThemeButton />
-            <a className="button resume" href={RESUME_URL} target="_blank" rel="noopener noreferrer">
+            <a className="button resume" href={RESUME_URL} target="_blank" rel="noopener noreferrer"
+              aria-label="View resume (PDF, opens in a new tab)">
               Resume <ArrowUpRight size={17} aria-hidden="true" />
             </a>
             <button

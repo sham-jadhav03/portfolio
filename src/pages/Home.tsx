@@ -37,8 +37,8 @@ export default function Home() {
             </span>
           </h1>
           <p className="intro-copy">
-            <strong>Full-stack developer</strong> building backend systems,
-            AI‑powered applications, and real‑time web tools.
+            <strong>Backend engineer</strong> building AI search tools,
+            real‑time workspaces, and full‑stack web apps.
           </p>
           <div className="hero-actions">
             <a className="button primary" href="#work">

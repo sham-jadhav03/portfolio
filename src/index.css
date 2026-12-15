@@ -305,6 +305,22 @@ h1 {
 .row .project-links { margin-left: auto; }
 .project-list, .project-grid { border-bottom: 1px solid var(--rule); margin-bottom: 26px; }
 
+/* Experience */
+#experience .section-bar { flex-wrap: wrap; gap: 18px; }
+.role {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 24px;
+  border-top: 1px solid var(--rule);
+  padding-top: 30px;
+}
+.role + .role { margin-top: 30px; }
+.role h3 { font-size: clamp(21px, 1.9vw, 26px); line-height: 1.2; font-weight: 610; letter-spacing: -.04em; }
+.role h4 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.025em; }
+.role p { margin-top: 10px; max-width: 72ch; color: var(--body); }
+.role .mono { color: var(--muted); }
+.contributions { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 18px; }
+
 /* Skills, profile and contact */
 .skills, .about-grid { margin-top: 42px; }
 .skill {
@@ -405,6 +421,8 @@ dialog[open] { animation: enter .22s ease-out; }
   :root { --header-height: 73px; }
   .container { width: 90%; }
   .header-actions { gap: 8px; }
+  nav { gap: 17px; }
+  nav a { font-size: 14px; }
   .button.resume { padding: 0 15px; min-height: 39px; }
   .hero { padding-block: 54px 62px; }
   h1 { font-size: 8.7vw; }
@@ -464,6 +482,9 @@ dialog[open] { animation: enter .22s ease-out; }
   .section { padding-block: 54px; }
   .section-heading { font-size: clamp(29px, 7.2vw, 38px); gap: 10px; }
   .section-bar { margin-bottom: 25px; }
+  .role { grid-template-columns: 1fr; gap: 15px; padding-top: 24px; }
+  .role h4 { font-size: 17px; }
+  .role .mono { margin-top: 6px; }
   .view-switch button { width: 33px; }
   .project-grid, .about-grid, .skill { grid-template-columns: minmax(0, 1fr); }
   .project-body h3 { font-size: 21px; }

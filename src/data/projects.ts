@@ -3,11 +3,11 @@ import { GITHUB_URL } from "./profile";
 export interface Project {
   id: string;
   title: string;
-  year: number;
+  year?: number;
   area: string;
   summary: string;
   stack: string[];
-  code: string;
+  code?: string;
   demo?: string;
   diagram?: string;
   cover?: "folder" | "editor" | "globe" | "server";
@@ -19,18 +19,18 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "knowledge-base",
-    title: "Enterprise RAG Knowledge Base",
+    title: "RAG Chatbot",
     year: 2026,
     area: "AI engineering",
     cover: "folder",
-    summary: "Ask a question across company PDFs and check the answer against the exact source page.",
-    stack: ["Next.js", "Python", "LangGraph", "Redis", "ChromaDB", "Node.js", "MongoDB"],
+    summary: "Ask questions across 70 PDFs and check the exact source pages. I reduced answer latency by 49.2%.",
+    stack: ["Next.js", "Python", "LangGraph", "Redis", "ChromaDB", "Node.js", "MongoDB", "FastAPI", "Gemini"],
     code: `${GITHUB_URL}/RAG-ChatBot`,
     demo: "https://rag-chat-bot-rho.vercel.app",
     diagram: "/architecture/rag-architecture.svg",
     challenge: "When a policy is buried in a long PDF, a short answer is useful only if someone can verify it.",
-    approach: "I separated the Node.js API from the Python workers using Redis Streams. Workers split PDFs into overlapping passages and store embeddings in ChromaDB. LangGraph retrieves relevant passages before generating an answer.",
-    result: "Each answer links back to the file, page number, and supporting excerpt. A separate collection for each document also makes it possible to remove a file and its embeddings together.",
+    approach: "I moved embedding and generation from the Node.js API to a Python worker. Redis Streams tracks unfinished jobs so another worker can recover them after a crash. LangGraph retrieves relevant passages from ChromaDB before generating an answer.",
+    result: "Answer latency fell by 49.2%. Readers can check the file, page, and excerpt behind each answer across 70 PDFs. I added 28 automated tests across the API, frontend, and worker.",
   },
   {
     id: "codex",
@@ -48,17 +48,17 @@ export const projects: Project[] = [
   },
   {
     id: "research",
-    title: "ReSearch AI",
+    title: "ResearchAI",
     year: 2026,
     area: "AI search",
     cover: "globe",
     summary: "Search the live web, ask questions about PDFs, and follow citations as answers stream in.",
-    stack: ["React", "LangChain", "Gemini", "Tavily", "MongoDB", "SSE"],
+    stack: ["React", "LangChain", "Gemini", "Tavily", "Node.js", "MongoDB", "SSE", "Mistral"],
     code: `${GITHUB_URL}/ReSearch-AI`,
     diagram: "/architecture/research-ai.svg",
     challenge: "Research often means switching between tabs, PDFs, and a chat window to check where a claim came from.",
-    approach: "I connected Tavily search to a LangChain workflow with Gemini. The server streams the answer over server-sent events and attaches references to retrieved sources. MongoDB stores conversation history.",
-    result: "Readers can start reviewing an answer as it arrives, check its sources, and return to the same conversation for follow-up questions.",
+    approach: "I connected Tavily search to a LangChain agent. The server streams tokens and tool calls over server-sent events, attaches numbered citations, and keeps the last 10 messages as context.",
+    result: "Readers can check sources as the answer arrives. If the connection drops, the stream can resume without repeating text the reader has already seen.",
   },
   {
     id: "saas",
@@ -72,6 +72,16 @@ export const projects: Project[] = [
     challenge: "A shared SaaS API needs to answer two questions on every request. Which organization owns this data, and what can this user do with it?",
     approach: "I split token verification, tenant resolution, and role checks into middleware. Controllers handle HTTP requests, services apply business rules, and repositories handle MongoDB queries.",
     result: "Each module can reuse the same access checks. Docker Compose provides separate configurations for local development and production.",
+  },
+  {
+    id: "syncraft",
+    title: "Syncraft",
+    area: "Real-time collaboration",
+    summary: "A shared canvas that merges offline edits and turns sticky notes into editable roadmaps.",
+    stack: ["TypeScript", "React", "Yjs", "WebSockets", "Node.js", "PostgreSQL", "Redis", "BullMQ"],
+    challenge: "Teammates need to keep working through a dropped connection, even when several people change the same canvas offline.",
+    approach: "I used Yjs to merge edits, WebSockets to send changes, and Redis pub/sub to synchronize servers. A BullMQ worker handles background tasks. For roadmap generation, I validate the model’s JSON before applying it to the shared canvas.",
+    result: "I tested three clients editing offline. After they reconnected, all three converged on the same canvas.",
   },
   {
     id: "tokens",

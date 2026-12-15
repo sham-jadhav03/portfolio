@@ -1,12 +1,13 @@
-import { BrainCircuit, Braces, Database, PanelsTopLeft, Server } from "lucide-react";
+import { BrainCircuit, Braces, Database, PanelsTopLeft, Radio, Server } from "lucide-react";
 import { SectionHeading } from "../components/Brand";
 
 const groups = [
   { name: "Languages", Icon: Braces, items: ["TypeScript", "JavaScript", "Python", "Java", "SQL"] },
-  { name: "Frontend", Icon: PanelsTopLeft, items: ["React", "Next.js", "Tailwind CSS", "HTML & CSS", "Canvas API"] },
-  { name: "Backend", Icon: Server, items: ["Node.js", "Express", "REST APIs", "JWT & RBAC", "WebSockets", "Socket.io"] },
-  { name: "AI engineering", Icon: BrainCircuit, items: ["LangChain", "LangGraph", "RAG", "AI agents", "ChromaDB", "LangSmith", "Langfuse"] },
-  { name: "Data & infrastructure", Icon: Database, items: ["PostgreSQL", "MongoDB", "Redis", "Docker", "AWS"] },
+  { name: "Backend", Icon: Server, items: ["Node.js", "Express", "FastAPI", "REST APIs", "JWT & RBAC"] },
+  { name: "Real-time systems", Icon: Radio, items: ["WebSockets", "Socket.io", "SSE", "Yjs", "Redis Streams", "BullMQ"] },
+  { name: "Data & infrastructure", Icon: Database, items: ["PostgreSQL", "MongoDB", "Redis", "Elasticsearch", "Docker", "AWS"] },
+  { name: "AI engineering", Icon: BrainCircuit, items: ["LangChain", "LangGraph", "RAG", "Gemini API", "ChromaDB", "LangSmith", "Langfuse"] },
+  { name: "Frontend", Icon: PanelsTopLeft, items: ["React", "Next.js", "Redux Toolkit", "Tailwind CSS", "HTML & CSS", "Canvas API"] },
 ];
 
 export default function ToolKit() {

@@ -4,6 +4,7 @@ import type { Project } from "../data/projects";
 import Dialog from "./Dialog";
 
 function Links({ project }: { project: Project }) {
+  if (!project.code && !project.demo) return null;
   return (
     <div className="project-links">
       {project.demo && (
@@ -11,9 +12,11 @@ function Links({ project }: { project: Project }) {
           Live demo <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       )}
-      <a href={project.code} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`}>
-        <SiGithub size={16} aria-hidden="true" /> Code
-      </a>
+      {project.code && (
+        <a href={project.code} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`}>
+          <SiGithub size={16} aria-hidden="true" /> Code
+        </a>
+      )}
     </div>
   );
 }
@@ -52,7 +55,7 @@ export default function ProjectCard({ project, number, compact, onOpen }: CardPr
 export function ProjectDetails({ project, onClose }: { project: Project; onClose: () => void }) {
   return (
     <Dialog titleId="project-title" className="case-study" onClose={onClose}>
-      <p className="mono">{project.area} · {project.year}</p>
+      <p className="mono">{project.area}{project.year && ` · ${project.year}`}</p>
       <h2 id="project-title">{project.title}</h2>
       <Links project={project} />
       <h3>The problem</h3>

@@ -9,13 +9,13 @@ export default function About() {
       <div className="about-grid">
         <div className="bio">
           <p>
-            I’m Ghansham, a developer based in India. I like working on the parts
-            of a product that people notice when they go wrong.
+            I’m Ghansham, a backend engineer based in India. I’m finishing
+            my information technology degree in 2027.
           </p>
           <p>
-            How do two people edit the same project in real time? Can a reader
-            trace an AI answer back to a specific page? Those questions led me
-            to build a collaborative IDE and a document search engine.
+            I like working through what happens when a connection drops.
+            For Syncraft, I tested whether three people could edit the same
+            canvas offline and see the same result when they reconnected.
           </p>
           <p>
             Right now I’m exploring AI agents with LangGraph, studying distributed
@@ -29,17 +29,17 @@ export default function About() {
           <article>
             <GraduationCap aria-hidden="true" />
             <h3>B.E. in Information Technology</h3>
-            <p>Government College of Engineering Aurangabad, Chhatrapati Sambhajinagar · 2023–2027</p>
+            <p>Government College of Engineering, Chhatrapati Sambhajinagar · 2023–2027</p>
           </article>
           <article>
             <Users aria-hidden="true" />
             <h3>Co-Head, HackSlash Coding Club</h3>
-            <p>Led a team of 15 and organized a national hackathon with over 100 participants.</p>
+            <p>Co-led a 15-member club and organized a national hackathon with over 100 participants · Sep 2025 – May 2026</p>
           </article>
           <article>
             <Award aria-hidden="true" />
             <h3>Oracle Certified Generative AI Professional</h3>
-            <p>Oracle University · 2025–2027</p>
+            <p>Oracle University · Oct 2025</p>
           </article>
         </div>
       </div>
