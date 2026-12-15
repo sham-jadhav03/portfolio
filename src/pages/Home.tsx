@@ -1,72 +1,71 @@
-import KineticHeading from "../components/KineticHeading";
-import HeroSketch from "../components/HeroSketch";
-import { GITHUB_URL, LINKEDIN_URL, RESUME_URL } from "../data/profile";
+import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import {
+  SiDocker, SiGithub, SiNextdotjs, SiNodedotjs, SiPostgresql, SiPython,
+  SiReact, SiTypescript,
+} from "@icons-pack/react-simple-icons";
+import { LinkedInIcon } from "../components/Brand";
+import Computer from "../components/Computer";
+import { GITHUB_URL, LINKEDIN_URL } from "../data/profile";
+
+const STACK = [
+  { Icon: SiTypescript, name: "TypeScript" },
+  { Icon: SiReact, name: "React" },
+  { Icon: SiNextdotjs, name: "Next.js" },
+  { Icon: SiNodedotjs, name: "Node.js" },
+  { Icon: SiPython, name: "Python" },
+  { Icon: SiPostgresql, name: "PostgreSQL" },
+  { Icon: SiDocker, name: "Docker" },
+];
 
 export default function Home() {
   return (
-    <header className="hero">
-      <div className="eyebrow mono rv" style={{ animationDelay: ".05s" }}>
-        Full-stack Developer · Backend & AI Systems
+    <section id="home" aria-labelledby="name">
+      <div className="hero container">
+        <div className="intro">
+          <div className="hero-status mono">
+            <span className="status-dot" /> Available for work
+            <span className="location"><MapPin size={15} aria-hidden="true" /> India</span>
+          </div>
+          <h1 id="name">
+            Ghansham<br />
+            <span className="surname">
+              Jadhav<span className="period">.</span>
+              <svg viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="currentColor" d="M3 19C63 6 230-8 342 8Q352 10 346 14C228 7 145 12 10 25Q-3 27 3 19Z" />
+                <path fill="currentColor" d="M65 22C162 9 259 13 305 19Q310 21 303 22C223 18 155 18 68 26Z" />
+              </svg>
+            </span>
+          </h1>
+          <p className="intro-copy">
+            <strong>Full-stack developer</strong> building backend systems,
+            AI‑powered applications, and real‑time web tools.
+          </p>
+          <div className="hero-actions">
+            <a className="button primary" href="#work">
+              View work <ArrowDown size={18} aria-hidden="true" />
+            </a>
+            <a className="button secondary" href="#contact">
+              Get in touch <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+            <div className="social-icons">
+              <a className="icon-button" href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <SiGithub size={22} aria-hidden="true" />
+              </a>
+              <a className="icon-button" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <LinkedInIcon />
+              </a>
+            </div>
+          </div>
+        </div>
+        <Computer />
       </div>
-
-      <KineticHeading as="h1" instant>
-        <>
-          Ghansham<br />
-          <em><span className="j-upright">J</span>adhav</em>
-        </>
-      </KineticHeading>
-
-      <p className="lede rv" style={{ animationDelay: ".3s" }}>
-        I build full-stack applications, backend systems, and AI-powered
-        products — from RAG pipelines and agent workflows to real-time web
-        platforms.
-      </p>
-
-      <div className="meta mono rv" style={{ animationDelay: ".4s" }}>
-        <span className="avail">
-          <span className="pulse" aria-hidden="true" />
-          Open to opportunities
-        </span>
-
-        <span>B.E. IT ’27</span>
-
-        <span>India</span>
+      <div className="stack-band">
+        <ul className="container" aria-label="Core technologies">
+          {STACK.map(({ Icon, name }) => (
+            <li key={name}><Icon size={26} aria-hidden="true" />{name}</li>
+          ))}
+        </ul>
       </div>
-
-      <div className="hero-actions rv" style={{ animationDelay: ".48s" }}>
-        <a
-          className="action primary"
-          href={RESUME_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View Resume ↗
-        </a>
-
-        <a
-          className="action"
-          href={GITHUB_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub ↗
-        </a>
-
-        <a
-          className="action"
-          href={LINKEDIN_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          LinkedIn ↗
-        </a>
-      </div>
-
-      <p className="currently mono rv" style={{ animationDelay: ".56s" }}>
-        Currently — building RAG & agent systems with LangGraph
-      </p>
-
-      <HeroSketch />
-    </header>
+    </section>
   );
 }

@@ -1,54 +1,24 @@
-import { useRef } from "react";
-import KineticHeading from "../components/KineticHeading";
-import { useReveal } from "../lib/motion";
+import { BrainCircuit, Braces, Database, PanelsTopLeft, Server } from "lucide-react";
+import { SectionHeading } from "../components/Brand";
 
-const SKILL_GROUPS = [
-  {
-    heading: "Languages",
-    items: ["TypeScript / JavaScript", "Python", "Java", "SQL"],
-  },
-  {
-    heading: "Frontend",
-    items: ["React / Next.js", "Tailwind CSS", "HTML5 / CSS3", "Canvas API"],
-  },
-  {
-    heading: "Backend",
-    items: ["Node.js / Express", "REST APIs", "JWT / RBAC", "WebSockets / Socket.io"],
-  },
-  {
-    heading: "Data & Infrastructure",
-    items: ["MongoDB / PostgreSQL", "Redis", "Docker", "AWS"],
-  },
-  {
-    heading: "AI Engineering",
-    items: [
-      "LangChain / LangGraph",
-      "RAG / Vector Stores",
-      "Multi-Agent Systems",
-      "LangSmith / Langfuse",
-    ],
-  },
+const groups = [
+  { name: "Languages", Icon: Braces, items: ["TypeScript", "JavaScript", "Python", "Java", "SQL"] },
+  { name: "Frontend", Icon: PanelsTopLeft, items: ["React", "Next.js", "Tailwind CSS", "HTML & CSS", "Canvas API"] },
+  { name: "Backend", Icon: Server, items: ["Node.js", "Express", "REST APIs", "JWT & RBAC", "WebSockets", "Socket.io"] },
+  { name: "AI engineering", Icon: BrainCircuit, items: ["LangChain", "LangGraph", "RAG", "AI agents", "ChromaDB", "LangSmith", "Langfuse"] },
+  { name: "Data & infrastructure", Icon: Database, items: ["PostgreSQL", "MongoDB", "Redis", "Docker", "AWS"] },
 ];
 
 export default function ToolKit() {
-  const sectionRef = useRef<HTMLElement>(null);
-  useReveal(sectionRef, ".skill");
-
   return (
-    <section id="skills" ref={sectionRef}>
-      <div className="sec-head">
-        <span className="mono">04</span>
-        <KineticHeading>Toolkit</KineticHeading>
-      </div>
-
-      <div className="skills">
-        {SKILL_GROUPS.map((group) => (
-          <div className="skill" key={group.heading}>
-            <h4>{group.heading}</h4>
-            <ul>
-              {group.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
+    <section className="container section" id="skills">
+      <SectionHeading>Technical skills</SectionHeading>
+      <div id="build" className="skills">
+        {groups.map(({ name, Icon, items }) => (
+          <div className="skill" key={name}>
+            <h3><Icon size={22} aria-hidden="true" />{name}</h3>
+            <ul className="tags">
+              {items.map((item) => <li key={item}>{item}</li>)}
             </ul>
           </div>
         ))}

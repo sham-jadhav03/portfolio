@@ -1,55 +1,49 @@
-import { useRef } from "react";
-import { useReveal } from "../lib/motion";
-import {
-  EMAIL,
-  GITHUB_URL,
-  LEETCODE_URL,
-  LINKEDIN_URL,
-  RESUME_URL,
-  X_URL,
-} from "../data/profile";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL, X_URL } from "../data/profile";
+
+const socials = [
+  { name: "GitHub", url: GITHUB_URL },
+  { name: "LinkedIn", url: LINKEDIN_URL },
+  { name: "X", url: X_URL },
+  { name: "Resume", url: RESUME_URL },
+];
 
 export default function Contact() {
-  const sectionRef = useRef<HTMLElement>(null);
-  useReveal(sectionRef, ".contact > *");
+  const [message, setMessage] = useState("");
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setMessage("Email copied");
+    } catch {
+      setMessage("Select the address to copy it manually.");
+    }
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setMessage(""), 3000);
+  }
 
   return (
-    <section id="contact" className="contact" ref={sectionRef}>
-      <div
-        className="sec-head"
-        style={{ justifyContent: "center", borderTop: 0, paddingTop: 0 }}
-      >
-        <span className="mono">06 — Contact</span>
-      </div>
-
-      <p className="mono" style={{ marginBottom: 24 }}>
-        Hiring, collaborating, or just curious?
-      </p>
-
-      <a className="big" href={`mailto:${EMAIL}`}>
-        {EMAIL}
-      </a>
-
-      <div className="socials mono">
-        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
-
-        <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-          LinkedIn
-        </a>
-
-        <a href={X_URL} target="_blank" rel="noopener noreferrer">
-          X / Twitter
-        </a>
-
-        <a href={LEETCODE_URL} target="_blank" rel="noopener noreferrer">
-          LeetCode
-        </a>
-
-        <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">
-          Resume
-        </a>
+    <section id="contact" className="contact">
+      <div className="container">
+        <h2>Let’s talk<span className="period">.</span></h2>
+        <p>I’m open to full-stack, backend, and AI engineering roles.</p>
+        <div className="email-row">
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <button onClick={copyEmail} className="icon-button" aria-label="Copy email address">
+            {message === "Email copied" ? <Check size={21} /> : <Copy size={21} />}
+          </button>
+          <span role="status">{message}</span>
+        </div>
+        <div className="contact-links">
+          {socials.map(({ name, url }) => (
+            <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+              {name} <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -1,130 +1,75 @@
-import { linesFor } from "../data/terminal";
+import { ArrowUpRight } from "lucide-react";
+import { SiGithub } from "@icons-pack/react-simple-icons";
+import type { Project } from "../data/projects";
+import Dialog from "./Dialog";
 
-export interface ProjectLink {
-  label: string;
-  href: string;
-}
-
-export interface ProjectTag {
-  label: string;
-  live?: boolean;
-}
-
-interface ProjectCardProps {
-  term: string;
-  title: string;
-  href: string;
-  placeholder?: string;
-  image?: string;
-  desc: string;
-  impact?: string;
-  year?: string;
-  srOnly: string;
-  tags: ProjectTag[];
-  links: ProjectLink[];
-  featured?: boolean;
-  flagship?: boolean;
-}
-
-export default function ProjectCard({
-  term,
-  title,
-  href,
-  placeholder,
-  image,
-  desc,
-  impact,
-  year,
-  srOnly,
-  tags,
-  links,
-  featured = false,
-  flagship = false,
-}: ProjectCardProps) {
-  const lines = linesFor(term);
-
+function Links({ project }: { project: Project }) {
   return (
-    <article
-      className={`proj${featured ? " proj--featured" : ""}${flagship ? " proj--flagship" : ""
-        }`}
-      data-term={term}
-    >
-      <div className="row">
-        <span className="mono">
-          {term}
-          {year && <span className="proj-year">{year}</span>}
-        </span>
+    <div className="project-links">
+      {project.demo && (
+        <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Live demo of ${project.title}`}>
+          Live demo <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      )}
+      <a href={project.code} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`}>
+        <SiGithub size={16} aria-hidden="true" /> Code
+      </a>
+    </div>
+  );
+}
 
+interface CardProps {
+  project: Project;
+  number: number;
+  compact: boolean;
+  onOpen: () => void;
+}
+
+export default function ProjectCard({ project, number, compact, onOpen }: CardProps) {
+  return (
+    <article className={compact ? "project row" : "project tile"}>
+      {!compact && (
+        <div className={`cover ${project.cover}`} aria-hidden="true">
+          <span className="cover-art" />
+          <span className="mono">{project.area}</span>
+        </div>
+      )}
+      {compact && <span className="index mono">{String(number).padStart(2, "0")}</span>}
+      <div className="project-body">
         <h3>
-          <a href={href} target="_blank" rel="noopener noreferrer">
-            {title}
-          </a>
+          <button aria-haspopup="dialog" onClick={onOpen}>
+            {project.title}<ArrowUpRight size={22} aria-hidden="true" />
+          </button>
         </h3>
-
-        <span className="arrow" aria-hidden="true">
-          ↗
-        </span>
-
-        {image ? (
-          <div className="proj-visual">
-            <img
-              src={image}
-              alt={`${title} system architecture`}
-              loading="lazy"
-            />
-          </div>
-        ) : placeholder ? (
-          <div className="proj-visual">
-            <div className="proj-visual-placeholder" aria-hidden="true">
-              <span className="mono">{placeholder}</span>
-            </div>
-          </div>
-        ) : null}
-
-        <p className="desc">{desc}</p>
-
-        {impact && <p className="impact mono">{impact}</p>}
-
-        <div className="proj-term" aria-hidden="true">
-          <pre>
-            {lines.map(([type, text]) => (
-              <span
-                key={text}
-                className={`term-line ${type === "cmd" ? "term-cmd" : "term-out"}`}
-              >
-                {text}
-              </span>
-            ))}
-          </pre>
-          <span className="term-caret" aria-hidden="true" />
-        </div>
-
-        <span className="sr-only">{srOnly}</span>
-
-        <div className="stack">
-          {tags.map((tag, index) => (
-            <span
-              key={`${tag.label}-${index}`}
-              className={`tag${tag.live ? " live" : ""}`}
-            >
-              {tag.label}
-            </span>
-          ))}
-        </div>
-
-        <div className="links">
-          {links.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
+        <p>{project.summary}</p>
+        {!compact && <p className="project-tech mono">{project.stack.slice(0, 4).join("  /  ")}</p>}
       </div>
+      <Links project={project} />
     </article>
+  );
+}
+
+export function ProjectDetails({ project, onClose }: { project: Project; onClose: () => void }) {
+  return (
+    <Dialog titleId="project-title" className="case-study" onClose={onClose}>
+      <p className="mono">{project.area} · {project.year}</p>
+      <h2 id="project-title">{project.title}</h2>
+      <Links project={project} />
+      <h3>The problem</h3>
+      <p>{project.challenge}</p>
+      <h3>How I built it</h3>
+      <p>{project.approach}</p>
+      <h3>The result</h3>
+      <p>{project.result}</p>
+      <ul className="tags" aria-label="Technologies">
+        {project.stack.map((item) => <li key={item}>{item}</li>)}
+      </ul>
+      {project.diagram && (
+        <a className="diagram" href={project.diagram} target="_blank" rel="noopener noreferrer">
+          <img src={project.diagram} alt={`${project.title} system architecture`} />
+          Open full diagram <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+      )}
+    </Dialog>
   );
 }

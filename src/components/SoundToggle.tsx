@@ -1,94 +1,76 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Volume2, VolumeX } from "lucide-react";
 
 const STORAGE_KEY = "portfolio.sound";
 
+function listenForChanges(update: () => void) {
+  window.addEventListener("storage", update);
+  window.addEventListener(STORAGE_KEY, update);
+  return () => {
+    window.removeEventListener("storage", update);
+    window.removeEventListener(STORAGE_KEY, update);
+  };
+}
+
+function soundPreference() {
+  try {
+    return localStorage.getItem(STORAGE_KEY) === "on";
+  } catch {
+    return false;
+  }
+}
+
 export default function SoundToggle() {
-  const [enabled, setEnabled] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem(STORAGE_KEY) === "on";
-    } catch {
-      return false;
-    }
-  });
-
-  const enabledRef = useRef(enabled);
-  const contextRef = useRef<AudioContext | null>(null);
-  const lastClickRef = useRef(0);
+  const saved = useSyncExternalStore(listenForChanges, soundPreference, () => false);
+  const [session, setSession] = useState<boolean>();
+  const enabled = session ?? saved;
+  const audio = useRef<AudioContext | null>(null);
 
   useEffect(() => {
-    enabledRef.current = enabled;
-  }, [enabled]);
+    return () => {
+      void audio.current?.close();
+      audio.current = null;
+    };
+  }, []);
 
   useEffect(() => {
-    // NOTE: intentionally listens on "mouseover" — the blip plays on hover
-    // over interactive elements, not on click. Changing this to "click"
-    // would change the behavior (and the aria-label) of the feature.
-    function onClick(e: MouseEvent) {
-      if (!enabledRef.current) return;
-
-      const target = e.target as Element | null;
-      if (!target || !target.closest(".proj, .rail a, .mobile-menu a")) return;
-
-      const now = performance.now();
-      if (now - lastClickRef.current < 40) return;
-      lastClickRef.current = now;
-
-      let ctx = contextRef.current;
-      if (!ctx) {
-        const Ctx =
-          window.AudioContext ||
-          (window as unknown as { webkitAudioContext?: typeof AudioContext })
-            .webkitAudioContext;
-        if (Ctx) ctx = new Ctx();
-        contextRef.current = ctx;
-      }
-      if (!ctx) return;
+    if (!enabled || !window.AudioContext) return;
+    function blip(event: MouseEvent) {
+      const link = (event.target as Element).closest("a, button");
+      if (!link || link.contains(event.relatedTarget as Node | null)) return;
+      const ctx = audio.current ??= new AudioContext();
       if (ctx.state === "suspended") void ctx.resume();
-
       const t = ctx.currentTime;
       const oscillator = ctx.createOscillator();
       const gain = ctx.createGain();
-
-      oscillator.type = "square";
-      oscillator.frequency.setValueAtTime(1900, t);
-      oscillator.frequency.exponentialRampToValueAtTime(820, t + 0.045);
-
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.045, t + 0.004);
+      oscillator.frequency.setValueAtTime(960, t);
+      oscillator.frequency.exponentialRampToValueAtTime(610, t + 0.05);
+      gain.gain.setValueAtTime(0.035, t);
       gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
-
-      oscillator.connect(gain);
-      gain.connect(ctx.destination);
+      oscillator.connect(gain).connect(ctx.destination);
       oscillator.start(t);
       oscillator.stop(t + 0.065);
     }
-
-    document.addEventListener("mouseover", onClick);
-    return () => document.removeEventListener("mouseover", onClick);
-  }, []);
-
-  function toggle() {
-    setEnabled((value) => {
-      const next = !value;
-      try {
-        localStorage.setItem(STORAGE_KEY, next ? "on" : "off");
-      } catch {
-        /* ignore */
-      }
-      return next;
-    });
-  }
+    document.addEventListener("mouseover", blip);
+    return () => document.removeEventListener("mouseover", blip);
+  }, [enabled]);
 
   return (
     <button
-      id="sound-toggle"
-      className="sound-toggle mono"
       type="button"
+      aria-label="Hover sounds"
       aria-pressed={enabled}
-      aria-label="Enable or disable hover sounds"
-      onClick={toggle}
+      onClick={() => {
+        try {
+          localStorage.setItem(STORAGE_KEY, enabled ? "off" : "on");
+          window.dispatchEvent(new Event(STORAGE_KEY));
+        } catch {
+          setSession(!enabled);
+        }
+      }}
     >
-      {enabled ? "sound: on" : "sound: off"}
+      {enabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
+      Sound {enabled ? "on" : "off"}
     </button>
   );
 }

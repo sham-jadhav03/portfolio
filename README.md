@@ -1,54 +1,37 @@
-# Ghansham Jadhav — Portfolio
+# Ghansham Jadhav — portfolio
 
-Personal portfolio of **Ghansham Jadhav**, full-stack developer focused on backend
-systems, AI-powered applications, and practical system design.
+[Public portfolio](https://portfolio.shamdev.workers.dev/) for a full-stack developer focused on backend systems and AI applications.
 
-Live: **https://portfolio.shamdev.workers.dev/**
+Built with React, TypeScript, Vite and CSS. The production build includes static HTML and hydrates in the browser. Fonts and illustrations are served locally.
 
-## Stack
+## Develop
 
-- React 19 + TypeScript
-- Vite (build + dev server)
-- Hand-rolled CSS (no UI framework)
-- Deployed on Cloudflare Pages
+Use a Node.js version supported by Vite and Bun for the checked-in lockfile.
 
-## What's inside
-
-Single-page editorial layout with fixed rail navigation and scrollspy:
-
-- **Hero** — kinetic headings, particle-sketch canvas, resume/social actions
-- **About** — background, education, current focus
-- **What I build** — areas of work
-- **Selected work** — featured + other projects with visible impact metrics
-  and hover terminal snippets
-- **Toolkit** — skills grouped by domain
-- **Beyond code** — leadership & certifications
-- **Contact** — email + socials
-
-Details: scroll progress indicator, dark mode via `prefers-color-scheme`,
-optional sound toggle, `prefers-reduced-motion` support, keyboard-accessible
-project cards, SEO/OG/JSON-LD metadata.
-
-## Development
-
-```bash
-# install (bun.lock is the lockfile; npm works too)
-bun install
-
-# dev server
+```sh
+bun install --frozen-lockfile
 bun run dev
+```
 
-# lint
+## Check and deploy
+
+```sh
 bun run lint
-
-# production build (tsc + vite)
 bun run build
-
-# preview the production build
 bun run preview
 ```
 
-## Deployment
+Deploy the contents of `dist/` to a static host. The build script renders the same React components into `dist/index.html` using `prerender.mjs`. GitHub Actions checks lint and the production build.
 
-Static build output in `dist/`, deployed to Cloudflare Pages at
-`https://shyam.pages.dev/`. CI (lint + build) runs via GitHub Actions.
+## Edit content
+
+- Update résumé, social and contact links in `src/data/profile.ts`.
+- Edit the grid, summaries, case studies, source links and demos in `src/data/projects.ts`. The four illustrated covers share `public/projects.webp`. Projects without a cover use a compact row.
+- The introduction and technology strip live in `src/pages/Home.tsx`. Skills are in `ToolKit.tsx`, and education, certification and leadership are in `About.tsx`.
+- Update the production origin in `index.html`, `public/sitemap.xml` and `public/robots.txt` when changing domains.
+- The computer illustration opens quick navigation. Press Ctrl/⌘ + K to open it, type to narrow the results, and press Enter to visit the first match. Escape closes the menu or an open project.
+- The theme follows the system preference on first visit. The theme control and optional hover sounds save preferences locally. Motion respects the visitor’s reduced-motion setting.
+
+## Visual references
+
+The original implementation takes layout inspiration from [Crouwel](https://www.framer.com/marketplace/templates/crouwel/) and the concise project summaries on [Brittany Chiang’s portfolio](https://brittanychiang.com/). [Geist](https://vercel.com/font) Sans and Mono come from Fontsource. Icons use Lucide and Simple Icons. See [artwork notes](ARTWORK.md) for the illustration prompts.

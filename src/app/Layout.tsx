@@ -1,194 +1,118 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowUp, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import Brand from "../components/Brand";
 import SoundToggle from "../components/SoundToggle";
+import { RESUME_URL, SECTIONS } from "../data/profile";
 
-const NAV_ITEMS = [
-  { href: "#about", label: "About" },
-  { href: "#build", label: "Build" },
-  { href: "#work", label: "Work" },
-  { href: "#skills", label: "Toolkit" },
-  { href: "#beyond", label: "Beyond" },
-  { href: "#contact", label: "Contact" },
-];
+function ThemeButton() {
+  function toggleTheme() {
+    const root = document.documentElement;
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem("portfolio.theme", next);
+    } catch {
+      // Still allow theme changes in browsers with storage disabled.
+    }
+  }
 
-interface LayoutProps {
-  children: ReactNode;
+  return (
+    <button type="button" onClick={toggleTheme} className="icon-button theme-toggle">
+      <Moon size={20} aria-hidden="true" />
+      <span className="sr-only">Switch to dark mode</span>
+      <Sun size={21} aria-hidden="true" />
+      <span className="sr-only">Switch to light mode</span>
+    </button>
+  );
 }
 
-export default function Layout({ children }: LayoutProps) {
+export default function Layout({ children }: { children: ReactNode }) {
+  const [active, setActive] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
-  const railRef = useRef<HTMLElement>(null);
-  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const sections = SECTIONS.map(({ id }) => document.getElementById(id));
+    function updateSection() {
+      const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+      const index = sections.findLastIndex((section) =>
+        section && section.getBoundingClientRect().top <= window.innerHeight * 0.32,
+      );
+      setActive(bottom ? "contact" : SECTIONS[Math.max(0, index)].id);
+    }
+    updateSection();
+    window.addEventListener("scroll", updateSection, { passive: true });
+    window.addEventListener("resize", updateSection);
+    return () => {
+      window.removeEventListener("scroll", updateSection);
+      window.removeEventListener("resize", updateSection);
+    };
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key !== "Escape") return;
-      setMenuOpen(false);
-      toggleRef.current?.focus();
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
     }
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [menuOpen]);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    function dismiss(event: Event) {
+      if (!header.current?.contains(event.target as Node)) setMenuOpen(false);
+    }
+    document.addEventListener("keydown", handleEscape);
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
     return () => {
-      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", handleEscape);
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
     };
   }, [menuOpen]);
-
-  useEffect(() => {
-    const railEl = railRef.current;
-    if (!railEl) return;
-    const rail: HTMLElement = railEl;
-    let ticking = false;
-
-    function updateScrollProgress() {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      rail.style.setProperty("--scroll-progress", `${progress.toFixed(1)}%`);
-    }
-
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        updateScrollProgress();
-        ticking = false;
-      });
-    }
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    updateScrollProgress();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!("IntersectionObserver" in window)) return;
-
-    const sections = Array.from(
-      document.querySelectorAll<HTMLElement>("section[id]"),
-    );
-    const links = Array.from(
-      document.querySelectorAll<HTMLAnchorElement>(
-        ".rail .vert a, .rail .dot, .mobile-menu a",
-      ),
-    );
-    if (!sections.length) return;
-
-    function setActive(id: string) {
-      links.forEach((link) => {
-        const href = link.getAttribute("href");
-        if (href === `#${id}`) {
-          link.classList.add("active");
-          link.setAttribute("aria-current", "page");
-        } else if (href && href.startsWith("#")) {
-          link.classList.remove("active");
-          link.removeAttribute("aria-current");
-        }
-      });
-    }
-
-    const spy = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.getAttribute("id");
-          if (id) setActive(id);
-        });
-      },
-      { threshold: 0.15, rootMargin: "-20% 0px -50% 0px" },
-    );
-
-    let ticking = false;
-
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        ticking = false;
-        const atBottom =
-          window.innerHeight + window.scrollY >=
-          document.documentElement.scrollHeight - 8;
-        if (atBottom) setActive("contact");
-      });
-    }
-
-    sections.forEach((section) => spy.observe(section));
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      spy.disconnect();
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
 
   return (
     <>
-      <a href="#main" className="skip-link mono">
-        Skip to content
-      </a>
-
-      <nav className="mobile-nav" aria-label="Mobile navigation">
-        <span className="mobile-mark">GJ</span>
-
-        <button
-          ref={toggleRef}
-          className="mobile-toggle"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          aria-label="Toggle navigation"
-          onClick={() => setMenuOpen((value) => !value)}
-        >
-          <span className="bar" />
-          <span className="bar" />
-        </button>
-
-        <div
-          className={`mobile-menu${menuOpen ? " open" : ""}`}
-          id="mobile-menu"
-        >
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={() => setMenuOpen(false)}
-            >
-              {item.label}
+      <a href="#main" className="skip-link">Skip to content</a>
+      <header className="site-header" ref={header}>
+        <div className="container header-row" onClick={(event) => {
+          if ((event.target as Element).closest("a")) setMenuOpen(false);
+        }}>
+          <Brand />
+          <div className="header-actions">
+            <ThemeButton />
+            <a className="button resume" href={RESUME_URL} target="_blank" rel="noopener noreferrer">
+              Resume <ArrowUpRight size={17} aria-hidden="true" />
             </a>
-          ))}
-        </div>
-      </nav>
-
-      <nav className="rail" ref={railRef} aria-label="Primary navigation">
-        <div className="rail-inner">
-          <span className="mark">GJ</span>
-
-          <div className="vert mono">
-            {NAV_ITEMS.map((item) => (
-              <a key={item.href} href={item.href}>
-                {item.label}
+            <button
+              ref={menuButton}
+              className="icon-button menu-toggle"
+              aria-expanded={menuOpen}
+              aria-controls="navigation"
+              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
+              {menuOpen ? <X /> : <Menu />}
+            </button>
+          </div>
+          <nav id="navigation" className={menuOpen ? "open" : ""} aria-label="Main">
+            {SECTIONS.map(({ id, label }) => (
+              <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>
+                {label}
+                <svg viewBox="0 0 55 7" aria-hidden="true" preserveAspectRatio="none">
+                  <path d="M1 5Q23 0 53 3" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
+                </svg>
               </a>
             ))}
-          </div>
-
-          <a className="dot" href="#contact" aria-label="Go to contact section" />
+          </nav>
         </div>
-      </nav>
-
-      <main className="wrap" id="main">
-        {children}
-
-        <footer className="mono">
-          <span>© 2026 Ghansham Jadhav</span>
-          <span>Built by hand</span>
-        </footer>
-      </main>
-
-      <SoundToggle />
+      </header>
+      <main id="main">{children}</main>
+      <footer className="container site-footer">
+        <span>© {new Date().getFullYear()} Ghansham Jadhav</span>
+        <SoundToggle />
+        <a href="#home">Back to top <ArrowUp size={15} aria-hidden="true" /></a>
+      </footer>
     </>
   );
 }
