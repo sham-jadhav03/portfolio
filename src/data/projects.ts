@@ -9,7 +9,6 @@ export interface Project {
   stack: string[];
   code?: string;
   demo?: string;
-  diagram?: string;
   cover?: "folder" | "editor" | "globe" | "server";
   challenge: string;
   approach: string;
@@ -27,7 +26,6 @@ export const projects: Project[] = [
     stack: ["Next.js", "Python", "LangGraph", "Redis", "ChromaDB", "Node.js", "MongoDB", "FastAPI", "Gemini"],
     code: `${GITHUB_URL}/RAG-ChatBot`,
     demo: "https://rag-chat-bot-rho.vercel.app",
-    diagram: "/architecture/rag-architecture.svg",
     challenge: "When a policy is buried in a long PDF, a short answer is useful only if someone can verify it.",
     approach: "I moved embedding and generation from the Node.js API to a Python worker. Redis Streams tracks unfinished jobs so another worker can recover them after a crash. LangGraph retrieves relevant passages from ChromaDB before generating an answer.",
     result: "Answer latency fell by 49.2%. Readers can check the file, page, and excerpt behind each answer across 70 PDFs. I added 28 automated tests across the API, frontend, and worker.",
@@ -41,7 +39,6 @@ export const projects: Project[] = [
     summary: "Write, run, and share code with teammates in a browser, with no local setup.",
     stack: ["React", "Node.js", "Socket.io", "WebContainers", "Redis", "Gemini"],
     code: `${GITHUB_URL}/Codex`,
-    diagram: "/architecture/codex_architecture.png",
     challenge: "A pair programming session can stall before anyone writes code if the two developers have different local environments.",
     approach: "I used WebContainers to run the project in the browser. Socket.io carries collaboration events between participants, while Redis stores shared session state. I added Gemini for code generation inside the editor.",
     result: "Developers can join the same workspace, collaborate on changes, and run the project without installing its toolchain on their machines.",
@@ -55,7 +52,6 @@ export const projects: Project[] = [
     summary: "Search the live web, ask questions about PDFs, and follow citations as answers stream in.",
     stack: ["React", "LangChain", "Gemini", "Tavily", "Node.js", "MongoDB", "SSE", "Mistral"],
     code: `${GITHUB_URL}/ReSearch-AI`,
-    diagram: "/architecture/research-ai.svg",
     challenge: "Research often means switching between tabs, PDFs, and a chat window to check where a claim came from.",
     approach: "I connected Tavily search to a LangChain agent. The server streams tokens and tool calls over server-sent events, attaches numbered citations, and keeps the last 10 messages as context.",
     result: "Readers can check sources as the answer arrives. If the connection drops, the stream can resume without repeating text the reader has already seen.",

@@ -1,6 +1,6 @@
 import { ArrowUpRight, Download } from "lucide-react";
 import { SectionHeading } from "../components/Brand";
-import { RESUME_URL } from "../data/profile";
+import { RESUME_DOWNLOAD_URL } from "../data/profile";
 
 const contributions = [
   { number: 3002, label: "Report validation" },
@@ -12,7 +12,7 @@ export default function Experience() {
     <section id="experience" className="container section">
       <div className="section-bar">
         <SectionHeading>Experience</SectionHeading>
-        <a className="text-link" href={RESUME_URL} download>
+        <a className="text-link" href={RESUME_DOWNLOAD_URL} download>
           <Download size={17} aria-hidden="true" /> Download resume
         </a>
       </div>

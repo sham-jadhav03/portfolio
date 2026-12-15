@@ -391,9 +391,7 @@ dialog[open] { animation: enter .22s ease-out; }
 .case-study .project-links { color: var(--blue); }
 .case-study h3 { margin-block: 21px 4px; }
 .case-study h3 + p { color: var(--body); }
-.case-study .tags, .diagram { margin-top: 25px; }
-.diagram { display: flex; gap: 6px; justify-content: flex-end; align-items: center; flex-wrap: wrap; color: var(--blue); font-size: 14px; }
-.diagram img { display: block; width: 100%; border-radius: 10px; }
+.case-study .tags { margin-top: 25px; }
 .launcher { width: min(500px, 92%); font: 450 15px/1.45 var(--mono); }
 .launcher .dialog-content { padding: 0; }
 .launcher h2, .launcher label, .launcher a { display: flex; align-items: center; gap: 9px; }

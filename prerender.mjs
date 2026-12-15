@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { access, readFile, writeFile } from "node:fs/promises";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { createServer } from "vite";
@@ -16,7 +16,22 @@ try {
   const container = '<div id="root"></div>';
   if (!page.includes(container)) throw new Error("Missing portfolio root");
   const markup = renderToString(createElement(App));
-  await writeFile("dist/index.html", page.replace(container, () => `<div id="root">${markup}</div>`));
+  const html = page.replace(container, () => `<div id="root">${markup}</div>`);
+
+  // Closed dialogs aren't in the initial HTML, but their links must also work.
+  const { projects } = await vite.ssrLoadModule("/src/data/projects.ts");
+  const { ProjectDetails } = await vite.ssrLoadModule("/src/components/ProjectCard.tsx");
+  const dialogs = projects.map((project) =>
+    renderToString(createElement(ProjectDetails, { project, onClose: () => {} })),
+  );
+  const files = new Set();
+  for (const fragment of [html, ...dialogs]) {
+    for (const [, path] of fragment.matchAll(/\b(?:href|src)="(\/(?!\/)[^"?#]+)/g)) {
+      files.add(path);
+    }
+  }
+  await Promise.all([...files].map((path) => access(`dist${path}`)));
+  await writeFile("dist/index.html", html);
 } finally {
   await vite.close();
 }

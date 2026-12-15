@@ -67,12 +67,6 @@ export function ProjectDetails({ project, onClose }: { project: Project; onClose
       <ul className="tags" aria-label="Technologies">
         {project.stack.map((item) => <li key={item}>{item}</li>)}
       </ul>
-      {project.diagram && (
-        <a className="diagram" href={project.diagram} target="_blank" rel="noopener noreferrer">
-          <img src={project.diagram} alt={`${project.title} system architecture`} />
-          Open full diagram <ArrowUpRight size={15} aria-hidden="true" />
-        </a>
-      )}
     </Dialog>
   );
 }
