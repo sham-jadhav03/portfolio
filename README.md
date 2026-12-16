@@ -32,6 +32,7 @@ Deploy the contents of `dist/` to a static host. The build script renders the sa
 - The introduction and technology strip live in `src/pages/Home.tsx`. Skills are in `ToolKit.tsx`, and education, certification and leadership are in `About.tsx`.
 - Update the production origin in `index.html`, `public/sitemap.xml` and `public/robots.txt` when changing domains.
 - The computer illustration opens quick navigation. Press Ctrl/⌘ + K to open it, type to narrow the results, and press Enter to visit the first match. Escape closes the menu or an open project.
+- Open a project title to read the case study. The previous and next buttons and the left and right arrow keys cycle through all projects in the same dialog.
 - The theme follows the system preference on first visit. The theme control and optional hover sounds save preferences locally. Motion respects the visitor’s reduced-motion setting.
 
 ## Motion
@@ -40,9 +41,9 @@ Deploy the contents of `dist/` to a static host. The build script renders the sa
 - The pixel smile lives in `index.html`. The handoff to the computer uses the screen position measured in `src/lib/intro.ts` and the keyframes in `src/motion.css`. The segmented bar is decorative.
 - `src/lib/matrix.ts` draws short bursts of falling code on the intro and computer screen. Hover over the computer or focus it with the keyboard to see the effect. On touchscreens it plays once as the computer comes into view.
 - `src/lib/interactions.ts` uses [GSAP ScrambleText](https://gsap.com/docs/v3/Plugins/ScrambleTextPlugin/) for the navigation, availability and contact labels. Each animation runs on a decorative copy, keeping the original text available to screen readers.
-- Hover over the name or touch it to light up the letters. `src/lib/pointer.ts` positions the glow and eases the decorative ring behind the mouse. The pixel cursors live in `public/cursor-arrow.svg` and `public/cursor-hand.svg`.
+- Hover over the name or touch it to lift the nearest letters. `src/lib/pointer.ts` calculates the effect from each letter’s distance to the pointer. The trailing ring fades over the name so the type stays clear. The pixel cursors live in `public/cursor-arrow.svg` and `public/cursor-hand.svg`.
 - `src/lib/scroll.ts` uses [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) to move the name, tilt the project covers, highlight rows as you read, and draw the milestone lines and contact arrow. The browser handles scrolling and anchor links. When reduced motion is enabled on arrival, the intro and GSAP download are skipped.
-- `src/lib/lettering.ts` uses [GSAP SplitText](https://gsap.com/docs/v3/Plugins/SplitText/) to animate the name, headings, biography and dialogs. The name returns to plain text when the intro finishes or is skipped.
+- `src/lib/lettering.ts` uses [GSAP SplitText](https://gsap.com/docs/v3/Plugins/SplitText/) to animate the name, headings, biography and dialogs. The intro and hover effect share the same letters. The static HTML and reduced-motion view keep the name as plain text.
 - `src/lib/techStrip.ts` runs the technology strip while it is visible. Drag to browse, hover to pause, or focus the strip with Tab and use the arrow keys. The pause button keeps the strip still after the pointer leaves. With reduced motion, the same list scrolls manually.
 - The theme and project layout switches use [View Transitions](https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition) in supporting browsers and switch immediately elsewhere.
 

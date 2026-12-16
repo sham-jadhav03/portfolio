@@ -1,41 +1,51 @@
 import { gsap } from "gsap";
 
-export function connectNameLight(signal: AbortSignal) {
+export function connectNameHover(signal: AbortSignal) {
   const name = document.querySelector<HTMLElement>("#name")!;
-  const lines = Array.from(name.querySelectorAll<HTMLElement>(".name-line"));
-  for (const line of lines) line.dataset.ink = line.textContent;
+  const letters = Array.from(name.querySelectorAll<HTMLElement>(".name-letter"));
+  let release: number | undefined;
 
-  function shine(event: PointerEvent) {
-    if (document.documentElement.dataset.intro) return;
-    if (event.pointerType === "mouse" && event.buttons) return dim();
-    // Each line has its own scroll transform. Read both before writing styles.
-    const bounds = lines.map(line => line.getBoundingClientRect());
-    lines.forEach((line, i) => {
-      line.style.setProperty("--light-x", event.clientX - bounds[i].left + "px");
-      line.style.setProperty("--light-y", event.clientY - bounds[i].top + "px");
+  function reset() {
+    clearTimeout(release);
+    if (!name.hasAttribute("data-lit")) return;
+    delete name.dataset.lit;
+    letters.forEach(letter => letter.style.removeProperty("--lift"));
+  }
+  function illuminate(event: PointerEvent) {
+    if (document.documentElement.dataset.intro || (event.pointerType === "mouse" && event.buttons)) return reset();
+    const line = event.target instanceof Element && event.target.closest(".name-line");
+    if (!line) return reset();
+    clearTimeout(release);
+
+    // Only lift the hovered word. Measure horizontal distances so vertical
+    // movement can never feed back into the shape of the wave.
+    const radius = line.getBoundingClientRect().height * 1.12;
+    if (!radius) return;
+    const weight = letters.map(letter => {
+      if (!line.contains(letter)) return 0;
+      const { left, width } = letter.getBoundingClientRect();
+      const distance = (event.clientX - left - width / 2) / radius;
+      return Math.max(0, 1 - distance * distance) ** 2;
     });
-    if (!name.hasAttribute("data-glow")) name.dataset.glow = "";
+    name.toggleAttribute("data-lit", true);
+    letters.forEach((letter, i) => {
+      if (weight[i]) letter.style.setProperty("--lift", weight[i].toFixed(3));
+      else letter.style.removeProperty("--lift");
+    });
   }
-  function dim() {
-    delete name.dataset.glow;
-  }
-  name.addEventListener("pointermove", shine, { signal, passive: true });
-  name.addEventListener("pointerdown", shine, { signal, passive: true });
+  name.addEventListener("pointermove", illuminate, { signal, passive: true });
+  name.addEventListener("pointerdown", illuminate, { signal, passive: true });
   name.addEventListener("pointerup", (event) => {
-    if (event.pointerType === "touch") dim();
+    if (event.pointerType === "touch") release = window.setTimeout(reset, 260);
   }, { signal });
-  name.addEventListener("pointerleave", dim, { signal });
-  name.addEventListener("pointercancel", dim, { signal });
-  window.addEventListener("blur", dim, { signal });
-  window.addEventListener("scroll", dim, { signal, passive: true });
-  signal.addEventListener("abort", () => {
-    dim();
-    for (const line of lines) {
-      delete line.dataset.ink;
-      line.style.removeProperty("--light-x");
-      line.style.removeProperty("--light-y");
-    }
-  });
+  name.addEventListener("pointerleave", event => {
+    if (event.pointerType !== "touch") reset();
+  }, { signal });
+  name.addEventListener("pointercancel", reset, { signal });
+  window.addEventListener("blur", reset, { signal });
+  window.addEventListener("scroll", reset, { signal, passive: true });
+  window.addEventListener("portfolio:reveal", reset, { signal });
+  signal.addEventListener("abort", reset);
 }
 
 // The actual pointer is a CSS cursor. Only the decorative ring trails the mouse.
@@ -54,14 +64,14 @@ export function connectPointer(signal: AbortSignal) {
   function move(event: PointerEvent) {
     const target = event.target;
     if (event.pointerType !== "mouse" || !(target instanceof Element) ||
-        target.closest("input, textarea, dialog, #boot, .stack-window, [contenteditable]")) {
+        target.closest("#name, input, textarea, dialog, #boot, .stack-window, [contenteditable]")) {
       hide();
       return;
     }
 
     const { clientX: x, clientY: y } = event;
     const firstMove = !ring.dataset.zone;
-    const zone = target.closest("#name") ? "name" : target.closest("a, button") ? "link" : "page";
+    const zone = target.closest("a, button") ? "link" : "page";
     if (ring.dataset.zone !== zone) ring.dataset.zone = zone;
     followX(x, firstMove ? x : undefined);
     followY(y, firstMove ? y : undefined);

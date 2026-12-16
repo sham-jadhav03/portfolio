@@ -60,9 +60,14 @@ export default function Home() {
             <span className="name-line"><span className="name-text">Ghansham</span></span><br />
             <span className="surname">
               <span className="name-line"><span className="name-text">Jadhav</span><span className="period">.</span></span>
-              <svg viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="signature-line" viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true">
                 <path fill="currentColor" d="M3 19C63 6 230-8 342 8Q352 10 346 14C228 7 145 12 10 25Q-3 27 3 19Z" />
                 <path fill="currentColor" d="M65 22C162 9 259 13 305 19Q310 21 303 22C223 18 155 18 68 26Z" />
+              </svg>
+              <svg className="name-accent" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+                <path pathLength="1" d="M6 27Q10 15 17 5" />
+                <path pathLength="1" d="M18 38Q32 24 48 18" />
+                <path pathLength="1" d="M26 53Q38 49 55 51" />
               </svg>
             </span>
           </h1>

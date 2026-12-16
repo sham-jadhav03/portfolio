@@ -21,8 +21,8 @@ try {
   // Closed dialogs aren't in the initial HTML, but their links must also work.
   const { projects } = await vite.ssrLoadModule("/src/data/projects.ts");
   const { ProjectDetails } = await vite.ssrLoadModule("/src/components/ProjectCard.tsx");
-  const dialogs = projects.map((project) =>
-    renderToString(createElement(ProjectDetails, { project, onClose: () => {} })),
+  const dialogs = projects.map((_, index) =>
+    renderToString(createElement(ProjectDetails, { index, onSelect: () => {}, onClose: () => {} })),
   );
   const files = new Set();
   for (const fragment of [html, ...dialogs]) {

@@ -1,6 +1,6 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
-import type { Project } from "../data/projects";
+import { projects, type Project } from "../data/projects";
 import Dialog from "./Dialog";
 
 function Links({ project }: { project: Project }) {
@@ -53,21 +53,61 @@ export default function ProjectCard({ project, number, compact, onOpen }: CardPr
   );
 }
 
-export function ProjectDetails({ project, onClose }: { project: Project; onClose: () => void }) {
+interface DetailsProps {
+  index: number;
+  onSelect: (index: number) => void;
+  onClose: () => void;
+}
+
+export function ProjectDetails({ index, onSelect, onClose }: DetailsProps) {
+  const project = projects[index];
+  const count = projects.length;
+  const previous = (index + count - 1) % count;
+  const next = (index + 1) % count;
+  const controls = (
+    <>
+      <button className="icon-button" aria-label="Previous project" title={projects[previous].title}
+        aria-keyshortcuts="ArrowLeft" onClick={() => onSelect(previous)}>
+        <ArrowLeft size={19} aria-hidden="true" />
+      </button>
+      <span className="case-count" aria-hidden="true">
+        {String(index + 1).padStart(2, "0")} <span>/ {String(count).padStart(2, "0")}</span>
+      </span>
+      <span className="sr-only" role="status">Project {index + 1} of {count}, {project.title}</span>
+      <button className="icon-button" aria-label="Next project" title={projects[next].title}
+        aria-keyshortcuts="ArrowRight" onClick={() => onSelect(next)}>
+        <ArrowRight size={19} aria-hidden="true" />
+      </button>
+      <span className="case-progress" aria-hidden="true" style={{ scale: `${(index + 1) / count} 1` }} />
+    </>
+  );
   return (
-    <Dialog titleId="project-title" className="case-study" onClose={onClose}>
-      <p className="mono">{project.area}{project.year && ` · ${project.year}`}</p>
-      <h2 id="project-title">{project.title}</h2>
-      <Links project={project} />
-      <h3>The problem</h3>
-      <p>{project.challenge}</p>
-      <h3>How I built it</h3>
-      <p>{project.approach}</p>
-      <h3>The result</h3>
-      <p>{project.result}</p>
-      <ul className="tags" aria-label="Technologies">
-        {project.stack.map((item) => <li key={item}>{item}</li>)}
-      </ul>
+    <Dialog titleId="project-title" className="case-study" contentKey={project.id}
+      controls={controls} onClose={onClose} onKeyDown={(event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        if (event.target instanceof HTMLAnchorElement) {
+          event.currentTarget.querySelector<HTMLButtonElement>(`[aria-keyshortcuts="${event.key}"]`)?.focus();
+        }
+        onSelect(event.key === "ArrowLeft" ? previous : next);
+      }}>
+      <div key={project.id} className="case-copy">
+        <p className="mono">{project.area}{project.year && ` · ${project.year}`}</p>
+        <h2 id="project-title">{project.title}</h2>
+        <Links project={project} />
+        <h3>The problem</h3>
+        <p>{project.challenge}</p>
+        <h3>How I built it</h3>
+        <p>{project.approach}</p>
+        <div className="case-result">
+          <h3>The result</h3>
+          <p>{project.result}</p>
+        </div>
+        <ul className="tags" aria-label="Technologies">
+          {project.stack.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+      </div>
     </Dialog>
   );
 }

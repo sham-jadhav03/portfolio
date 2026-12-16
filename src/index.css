@@ -178,14 +178,26 @@ h1 {
   margin: .22em 0 .38em -.047em;
 }
 .surname { position: relative; }
-.surname svg {
+.signature-line {
   position: absolute;
-  width: 97%;
+  pointer-events: none;
+  width: 94%;
   height: .205em;
-  bottom: -.035em;
+  bottom: -.13em;
   left: .055em;
   color: var(--blue);
   transform: rotate(-1.2deg);
+}
+.name-accent {
+  position: absolute;
+  width: .49em;
+  left: calc(100% + .025em);
+  bottom: .21em;
+  pointer-events: none;
+  stroke: var(--blue);
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0;
 }
 .intro-copy {
   max-width: 25.8em;
@@ -441,11 +453,44 @@ dialog[open] { animation: enter .22s ease-out; }
 @keyframes enter { from { opacity: 0; transform: translateY(10px); } }
 .dialog-content { padding: clamp(24px, 4vw, 44px); position: relative; }
 .dialog-close { position: absolute; right: 14px; top: 14px; background: var(--soft); }
-.case-study .mono { color: var(--blue); padding-right: 34px; }
+.case-study {
+  /* Keep the controls in place when the next project has a shorter story. */
+  height: min(86dvh, 750px);
+  scroll-padding-top: 74px;
+}
+.case-study .dialog-content { min-height: 100%; padding: 0; }
+.dialog-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+}
+.dialog-bar .dialog-close { position: static; margin-left: auto; }
+.case-count { font: 550 13px/1 var(--mono); letter-spacing: .03em; }
+.case-count span { color: var(--muted); }
+.case-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--blue);
+  transform-origin: left;
+  transition: scale .32s cubic-bezier(.2,.72,.28,1);
+}
+.case-copy { padding: clamp(22px, 3vw, 32px) clamp(24px, 4vw, 44px) clamp(26px, 4vw, 44px); }
+.case-study .mono { color: var(--blue); }
 .case-study h2 { margin-block: 14px 8px; font-size: clamp(30px, 4vw, 42px); letter-spacing: -.055em; line-height: 1.05; font-weight: 630; }
 .case-study .project-links { color: var(--blue); }
 .case-study h3 { margin-block: 21px 4px; }
 .case-study h3 + p { color: var(--body); }
+.case-result { border-left: 3px solid var(--blue); padding-left: 15px; }
+.case-result h3 { color: var(--blue); }
 .case-study .tags { margin-top: 25px; }
 .launcher { width: min(500px, 92%); font: 450 15px/1.45 var(--mono); }
 .launcher .dialog-content { padding: 0; }

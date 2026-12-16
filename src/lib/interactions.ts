@@ -2,7 +2,7 @@ import { gsap } from "gsap";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { startMatrix } from "./matrix";
-import { connectNameLight } from "./pointer";
+import { connectNameHover } from "./pointer";
 
 gsap.registerPlugin(ScrambleTextPlugin);
 
@@ -53,7 +53,7 @@ function connectLabel(label: HTMLElement, signal: AbortSignal) {
 export function connectInteractions() {
   const events = new AbortController();
   const { signal } = events;
-  connectNameLight(signal);
+  connectNameHover(signal);
   document.querySelectorAll<HTMLElement>(".matrix-label").forEach((label) => connectLabel(label, signal));
 
   const computer = document.querySelector<HTMLButtonElement>(".computer")!;

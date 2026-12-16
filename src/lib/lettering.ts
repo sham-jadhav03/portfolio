@@ -7,14 +7,16 @@ gsap.registerPlugin(SplitText);
 export function connectIntro() {
   let entrance: gsap.Context | undefined;
   const root = document.documentElement;
+  // Share one set of letters between the entrance, replay and hover effects.
+  const lines = Array.from(document.querySelectorAll(".name-text"), line =>
+    SplitText.create(line, { type: "chars", tag: "span", charsClass: "name-letter", aria: "hidden" }).chars,
+  );
 
   function reveal() {
     entrance = gsap.context(() => {
-      const lines = document.querySelectorAll(".name-text");
       const timeline = gsap.timeline({ defaults: { ease: "power4.out" } });
-      lines.forEach((line, index) => {
-        const split = SplitText.create(line, { type: "chars", tag: "span", aria: "hidden" });
-        timeline.from(split.chars, {
+      lines.forEach((chars, index) => {
+        timeline.from(chars, {
           yPercent: 105, rotation: 8, opacity: 0, duration: 0.53, stagger: 0.033,
           transformOrigin: "0% 100%",
         }, 0.24 + index * 0.14);
