@@ -1,9 +1,9 @@
-import { ArrowDown, ArrowUpRight, MapPin} from "lucide-react";
+import { ArrowDown, ArrowUpRight, MapPin, Pause, Play } from "lucide-react";
 import {
   SiBun, SiDocker, SiGithub, SiMongodb, SiNextdotjs, SiNodedotjs, SiPostgresql, SiPython,
-  SiReact, SiTypescript, SiKubernetes, SiRedis, 
+  SiReact, SiTypescript, SiKubernetes, SiRedis,
 } from "@icons-pack/react-simple-icons";
-import { LinkedInIcon } from "../components/Brand";
+import { LinkedInIcon, MatrixLabel } from "../components/Brand";
 import Computer from "../components/Computer";
 import { GITHUB_URL, LINKEDIN_URL } from "../data/profile";
 
@@ -19,6 +19,7 @@ const STACK = [
   { Icon: SiDocker, name: "Docker" },
   { Icon: SiKubernetes, name: "Kubernetes" },
   { Icon: SiRedis, name: "Redis" },
+  { Icon: null, name: "AWS" },
 ];
 
 function TechStrip() {
@@ -37,7 +38,10 @@ function TechStrip() {
             </ul>
           </div>
         </div>
-       
+        <button type="button" className="stack-toggle icon-button" aria-label="Pause technology strip">
+          <Pause size={15} fill="currentColor" aria-hidden="true" />
+          <Play size={15} fill="currentColor" aria-hidden="true" />
+        </button>
       </div>
     </div>
   );
@@ -49,16 +53,21 @@ export default function Home() {
       <div className="hero container">
         <div className="intro">
           <div className="hero-status mono">
-            <span className="status-dot" /> Available for work
+            <span className="status-dot" /> <MatrixLabel>Available for work</MatrixLabel>
             <span className="location"><MapPin size={15} aria-hidden="true" /> India</span>
           </div>
           <h1 id="name" aria-label="Ghansham Jadhav">
             <span className="name-line"><span className="name-text">Ghansham</span></span><br />
             <span className="surname">
               <span className="name-line"><span className="name-text">Jadhav</span><span className="period">.</span></span>
-              <svg viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="signature-line" viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true">
                 <path fill="currentColor" d="M3 19C63 6 230-8 342 8Q352 10 346 14C228 7 145 12 10 25Q-3 27 3 19Z" />
                 <path fill="currentColor" d="M65 22C162 9 259 13 305 19Q310 21 303 22C223 18 155 18 68 26Z" />
+              </svg>
+              <svg className="name-accent" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+                <path pathLength="1" d="M6 27Q10 15 17 5" />
+                <path pathLength="1" d="M18 38Q32 24 48 18" />
+                <path pathLength="1" d="M26 53Q38 49 55 51" />
               </svg>
             </span>
           </h1>

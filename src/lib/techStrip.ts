@@ -5,7 +5,7 @@ export function animateTechStrip() {
   const band = document.querySelector<HTMLElement>(".stack-band")!;
   const viewport = band.querySelector<HTMLElement>(".stack-window")!;
   const track = band.querySelector<HTMLElement>(".stack-track")!;
-  const toggle = band.querySelector<HTMLButtonElement>(".stack-toggle")!;
+  const toggle = band.querySelector<HTMLButtonElement>(".stack-toggle");
   const list = track.querySelector("ul")!;
   const events = new AbortController();
   const { signal } = events;
@@ -37,7 +37,7 @@ export function animateTechStrip() {
     loop.paused(!visible || paused || hovering || !!drag || viewport.matches(":focus-visible"));
   }
   sync();
-  toggle.addEventListener("click", () => {
+  toggle?.addEventListener("click", () => {
     paused = !paused;
     band.toggleAttribute("data-paused", paused);
     toggle.setAttribute("aria-label", paused ? "Play technology strip" : "Pause technology strip");
@@ -82,6 +82,6 @@ export function animateTechStrip() {
     copy.remove();
     delete band.dataset.loop;
     delete band.dataset.paused;
-    toggle.setAttribute("aria-label", "Pause technology strip");
+    toggle?.setAttribute("aria-label", "Pause technology strip");
   };
 }

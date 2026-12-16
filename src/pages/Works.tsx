@@ -5,10 +5,10 @@ import { ArrowUpRight, LayoutGrid, List } from "lucide-react";
 import { SectionHeading } from "../components/Brand";
 import ProjectCard, { ProjectDetails } from "../components/ProjectCard";
 import { GITHUB_URL } from "../data/profile";
-import { projects, type Project } from "../data/projects";
+import { projects } from "../data/projects";
 
 export default function Works() {
-  const [selected, setSelected] = useState<Project | null>(null);
+  const [selected, setSelected] = useState<number | null>(null);
   const [list, setList] = useState(false);
   function changeLayout(next: boolean) {
     if (next !== list) transition("layout", () => flushSync(() => setList(next)));
@@ -26,13 +26,13 @@ export default function Works() {
       <div className={list ? "project-list" : "project-grid"}>
         {projects.map((project, index) => (
           <ProjectCard key={project.id} project={project} number={index + 1}
-            compact={list || !project.cover} onOpen={() => setSelected(project)} />
+            compact={list || !project.cover} onOpen={() => setSelected(index)} />
         ))}
       </div>
       <a className="text-link" target="_blank" rel="noopener noreferrer" href={GITHUB_URL}>
         More on GitHub <ArrowUpRight size={17} aria-hidden="true" />
       </a>
-      {selected && <ProjectDetails project={selected} onClose={() => setSelected(null)} />}
+      {selected !== null && <ProjectDetails index={selected} onSelect={setSelected} onClose={() => setSelected(null)} />}
     </section>
   );
 }
