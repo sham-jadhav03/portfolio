@@ -11,22 +11,30 @@ function connectLabel(label: HTMLElement, signal: AbortSignal) {
   const text = label.firstElementChild!.textContent!;
   const overlay = label.lastElementChild!;
   let tween: gsap.core.Tween | undefined;
+  let pending = false;
 
   function reset() {
+    pending = false;
     tween?.kill();
     tween = undefined;
     overlay.textContent = "";
     delete label.dataset.decoding;
   }
   function decode(delay = 0) {
-    if (tween) return;
-    overlay.textContent = text;
-    tween = gsap.to(overlay, {
-      delay, duration: 0.43, ease: "none",
-      scrambleText: { text, chars: "01/#{}+=*%_$", speed: 0.7, oldClass: "cipher-code" },
-      onStart: () => { label.dataset.decoding = ""; },
-      onComplete: reset,
-    });
+    if (tween || pending) return;
+    // Let the timeline catch up after idle time before measuring this short effect.
+    pending = true;
+    gsap.ticker.add(() => {
+      if (!pending) return;
+      pending = false;
+      overlay.textContent = text;
+      tween = gsap.to(overlay, {
+        delay, duration: 0.43, ease: "none",
+        scrambleText: { text, chars: "01/#{}+=*%_$", speed: 0.7, oldClass: "cipher-code" },
+        onStart: () => { label.dataset.decoding = ""; },
+        onComplete: reset,
+      });
+    }, true);
   }
   target.addEventListener("pointerenter", (event) => {
     if (event.pointerType === "mouse") decode();

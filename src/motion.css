@@ -25,7 +25,10 @@
   display: block;
   width: 100%;
   height: 100%;
-  mask-image: radial-gradient(ellipse at center, transparent 18%, #000a 62%, #000 92%);
+  mask-image:
+    radial-gradient(ellipse at center, transparent 18%, #000a 62%, #000 92%),
+    linear-gradient(#0003 calc(clamp(24px, 4vw, 64px) + 36px), #000 38%);
+  mask-composite: intersect;
 }
 .boot-face {
   position: relative;
@@ -156,6 +159,7 @@
   text-align: left;
 }
 .matrix-label[data-decoding] > :first-child { opacity: 0; }
+.matrix-label:not([data-decoding]) > [aria-hidden] { visibility: hidden; }
 .cipher-code { color: var(--blue); font-family: var(--mono); font-size: .85em; }
 .hero-status .cipher-code { font-size: 1em; }
 
