@@ -15,7 +15,7 @@ function Launcher({ onClose }: { onClose: () => void }) {
 
   return (
     <Dialog titleId="terminal-title" className="launcher" onClose={onClose}>
-      <h2 id="terminal-title"><Terminal size={19} /> ghansham@portfolio</h2>
+      <h2 id="terminal-title"><Terminal size={19} /> <span>ghansham@portfolio</span></h2>
       <form onSubmit={(event) => {
         event.preventDefault();
         event.currentTarget.querySelector("a")?.click();

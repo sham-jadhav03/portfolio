@@ -28,7 +28,7 @@ export default function Contact() {
   return (
     <section id="contact" className="contact">
       <div className="container">
-        <h2>Let’s talk<span className="period">.</span></h2>
+        <h2><span className="heading-text">Let’s talk</span><span className="period">.</span></h2>
         <p>I’m open to full-stack, backend, and AI engineering roles.</p>
         <div className="email-row">
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>

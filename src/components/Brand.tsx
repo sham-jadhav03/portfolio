@@ -20,7 +20,7 @@ export function SectionHeading({ children }: { children: string }) {
       <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
         <path d="M16 0v32M0 16h32M4.7 4.7l22.6 22.6m0-22.6L4.7 27.3" stroke="currentColor" strokeWidth="4.5" />
       </svg>
-      {children}
+      <span className="heading-text">{children}</span>
     </h2>
   );
 }

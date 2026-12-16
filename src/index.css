@@ -239,17 +239,70 @@ h1 {
 }
 .computer:is(:hover, :focus-visible) { transform: translateY(-5px) rotate(1deg); }
 .computer:is(:hover, :focus-visible) .screen-hint { opacity: 1; }
-.stack-band { border-block: 1px solid var(--rule); }
+.stack-band {
+  --logo: clamp(21px, 2vw, 27px);
+  --spacing: clamp(32px, 4.7vw, 74px);
+  border-block: 1px solid var(--rule);
+  color: var(--body);
+}
+.stack-shell {
+  width: min(93%, 1360px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 28px);
+  padding-block: clamp(17px, 1.85vw, 26px);
+}
+.stack-window {
+  min-width: 0;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+.stack-window:focus-visible { outline-offset: 2px; }
+.stack-track { width: max-content; display: flex; }
 .stack-band ul {
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  color: var(--body);
-  padding-block: 29px;
+  align-items: center;
+  column-gap: var(--spacing);
+  padding: 8px calc(var(--spacing) / 2);
 }
-.stack-band li { gap: 10px; font-weight: 580; font-size: clamp(15px, 1.25vw, 18px); letter-spacing: -.035em; }
+.stack-band li {
+  gap: 9px;
+  font-weight: 580;
+  font-size: clamp(15px, 1.25vw, 18px);
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.stack-band li svg { width: var(--logo); height: var(--logo); }
 .stack-band li:first-child svg { border-radius: 3px; }
-.stack-band li:last-child svg { width: 32px; height: 32px; }
+.aws-icon {
+  height: var(--logo);
+  width: calc(var(--logo) * 1.4);
+  background: currentColor;
+  mask: url("/aws.svg") center / contain no-repeat;
+}
+.stack-toggle {
+  display: none;
+  flex: none;
+  border: 1px solid var(--rule);
+  width: 38px;
+  height: 38px;
+}
+.stack-band[data-loop] .stack-toggle { display: inline-flex; }
+.stack-band:not([data-paused]) .stack-toggle svg:last-child,
+.stack-band[data-paused] .stack-toggle svg:first-child { display: none; }
+.stack-band[data-loop] .stack-window {
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+}
+.stack-band[data-loop] .stack-window:active { cursor: grabbing; }
+.stack-band[data-loop] .stack-window:not(:focus-visible) {
+  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+}
 
 /* Work */
 .section { padding-block: clamp(64px, 6vw, 94px); }
@@ -309,10 +362,11 @@ h1 {
 /* Experience */
 #experience .section-bar { flex-wrap: wrap; gap: 18px; }
 .role {
+  --rule-width: 100%;
   display: grid;
   grid-template-columns: 32% 1fr;
   gap: 24px;
-  border-top: 1px solid var(--rule);
+  background: linear-gradient(var(--rule) 0 0) left top / var(--rule-width) 1px no-repeat;
   padding-top: 30px;
 }
 .role + .role { margin-top: 30px; }
@@ -432,9 +486,6 @@ dialog[open] { animation: enter .22s ease-out; }
   .social-icons { padding-left: 5px; margin-left: 2px; }
   .social-icons .icon-button { width: 36px; }
   .social-icons svg { width: 20px; }
-  .stack-band ul { padding-block: 21px; }
-  .stack-band li { font-size: 14px; }
-  .stack-band li svg { width: 21px; height: 21px; }
   .project-grid { column-gap: 21px; }
   .cover .mono { top: 12px; left: 14px; font-size: 10px; }
   .cover-art { height: 72%; margin-top: 5%; }
@@ -475,9 +526,7 @@ dialog[open] { animation: enter .22s ease-out; }
   .social-icons { padding-left: 9px; }
   .computer { width: min(84%, 366px); }
   .screen-hint { font-size: min(10vw, 40px); }
-  .stack-band ul { justify-content: center; flex-wrap: wrap; gap: 18px 24px; padding-block: 24px; }
-  .stack-band li { font-size: 14px; }
-  .stack-band li:last-child svg { width: 24px; height: 24px; }
+  .stack-shell { width: 92%; }
   .section { padding-block: 54px; }
   .section-heading { font-size: clamp(29px, 7.2vw, 38px); gap: 10px; }
   .section-bar { margin-bottom: 25px; }
@@ -522,9 +571,6 @@ dialog[open] { animation: enter .22s ease-out; }
   .social-icons { margin-left: 0; padding-left: 3px; }
   .social-icons::before { display: none; }
   .social-icons .icon-button { width: 33px; }
-  .stack-band ul { gap: 15px 13px; }
-  .stack-band li { font-size: 12px; gap: 5px; }
-  .stack-band li svg { width: 18px; height: 18px; }
 }
 
 @media (max-width: 375px) {
@@ -537,9 +583,6 @@ dialog[open] { animation: enter .22s ease-out; }
 
 @media (max-width: 345px) {
   .hero-actions .button svg { display: none; }
-  .stack-band ul { column-gap: 9px; }
-  .stack-band li { font-size: 11px; }
-  .stack-band li svg, .stack-band li:last-child svg { width: 15px; height: 15px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

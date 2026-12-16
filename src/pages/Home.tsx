@@ -1,7 +1,7 @@
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, MapPin} from "lucide-react";
 import {
-  SiDocker, SiGithub, SiNextdotjs, SiNodedotjs, SiPostgresql, SiPython,
-  SiReact, SiTypescript,
+  SiBun, SiDocker, SiGithub, SiMongodb, SiNextdotjs, SiNodedotjs, SiPostgresql, SiPython,
+  SiReact, SiTypescript, SiKubernetes, SiRedis, 
 } from "@icons-pack/react-simple-icons";
 import { LinkedInIcon } from "../components/Brand";
 import Computer from "../components/Computer";
@@ -12,10 +12,36 @@ const STACK = [
   { Icon: SiReact, name: "React" },
   { Icon: SiNextdotjs, name: "Next.js" },
   { Icon: SiNodedotjs, name: "Node.js" },
+  { Icon: SiBun, name: "Bun.js" },
   { Icon: SiPython, name: "Python" },
+  { Icon: SiMongodb, name: "MongoDB" },
   { Icon: SiPostgresql, name: "PostgreSQL" },
   { Icon: SiDocker, name: "Docker" },
+  { Icon: SiKubernetes, name: "Kubernetes" },
+  { Icon: SiRedis, name: "Redis" },
 ];
+
+function TechStrip() {
+  return (
+    <div className="stack-band">
+      <div className="stack-shell">
+        <div className="stack-window" role="region" aria-label="Core technologies" tabIndex={0}>
+          <div className="stack-track">
+            <ul>
+              {STACK.map(({ Icon, name }) => (
+                <li key={name}>
+                  {Icon ? <Icon size={26} aria-hidden="true" /> : <span className="aws-icon" aria-hidden="true" />}
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+       
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
@@ -26,10 +52,10 @@ export default function Home() {
             <span className="status-dot" /> Available for work
             <span className="location"><MapPin size={15} aria-hidden="true" /> India</span>
           </div>
-          <h1 id="name">
-            <span className="name-line">Ghansham</span><br />
+          <h1 id="name" aria-label="Ghansham Jadhav">
+            <span className="name-line"><span className="name-text">Ghansham</span></span><br />
             <span className="surname">
-              <span className="name-line">Jadhav<span className="period">.</span></span>
+              <span className="name-line"><span className="name-text">Jadhav</span><span className="period">.</span></span>
               <svg viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true">
                 <path fill="currentColor" d="M3 19C63 6 230-8 342 8Q352 10 346 14C228 7 145 12 10 25Q-3 27 3 19Z" />
                 <path fill="currentColor" d="M65 22C162 9 259 13 305 19Q310 21 303 22C223 18 155 18 68 26Z" />
@@ -59,13 +85,7 @@ export default function Home() {
         </div>
         <Computer />
       </div>
-      <div className="stack-band">
-        <ul className="container" aria-label="Core technologies">
-          {STACK.map(({ Icon, name }) => (
-            <li key={name}><Icon size={26} aria-hidden="true" />{name}</li>
-          ))}
-        </ul>
-      </div>
+      <TechStrip />
     </section>
   );
 }

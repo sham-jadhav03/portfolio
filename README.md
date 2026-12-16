@@ -39,6 +39,8 @@ Deploy the contents of `dist/` to a static host. The build script renders the sa
 - Open the homepage without a fragment to see the intro. Click, scroll or press a key to skip, or use **Replay intro** in the footer. Links such as `/#work` bypass the intro.
 - The pixel smile lives in `index.html`. The handoff to the computer uses the screen position measured in `src/lib/intro.ts` and the keyframes in `src/motion.css`. The segmented bar is decorative.
 - `src/lib/scroll.ts` loads [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) for artwork, project reveals and the reading progress line. The browser handles scrolling and anchor links. When reduced motion is enabled on arrival, the intro and GSAP download are skipped.
+- `src/lib/lettering.ts` uses [GSAP SplitText](https://gsap.com/docs/v3/Plugins/SplitText/) to animate the name, headings, biography and dialogs. The name returns to plain text when the intro finishes or is skipped.
+- `src/lib/techStrip.ts` runs the technology strip while it is visible. Drag to browse, hover to pause, or focus the strip with Tab and use the arrow keys. The pause button keeps the strip still after the pointer leaves. With reduced motion, the same list scrolls manually.
 - The theme and project layout switches use [View Transitions](https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition) in supporting browsers and switch immediately elsewhere.
 
 ## Visual references
@@ -46,3 +48,5 @@ Deploy the contents of `dist/` to a static host. The build script renders the sa
 The original implementation takes layout inspiration from [Crouwel](https://www.framer.com/marketplace/templates/crouwel/) and the concise project summaries on [Brittany Chiang’s portfolio](https://brittanychiang.com/). [Geist](https://vercel.com/font) Sans and Mono come from Fontsource. Icons use Lucide and Simple Icons. See [artwork notes](ARTWORK.md) for the illustration prompts.
 
 The intro draws on [Goodgrowth’s boot sequence](https://tympanus.net/codrops/2026/08/27/goodgrowth-boot-sequences-spinning-discs-and-the-art-of-the-portfolio/) and [Jonas Reymondin’s pixel animation](https://tympanus.net/codrops/2026/03/16/jonas-reymondins-portfolio-reclaiming-the-ui-eye-through-systems-code-and-pixel-motion/).
+
+The [AWS mark](https://github.com/FortAwesome/Font-Awesome/blob/6.x/svgs/brands/aws.svg) comes from Font Awesome Free 6.7.2 by Fonticons, Inc., under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original SVG is served locally and styled with a CSS mask.

@@ -15,7 +15,18 @@ export default function Dialog({ children, onClose, titleId, className = "" }: D
     const dialog = ref.current!;
     dialog.showModal();
     dialog.querySelector("input")?.focus();
-    return () => dialog.close();
+    let disposed = false;
+    let stop: (() => void) | undefined;
+    if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      void import("../lib/lettering").then(({ animateDialog }) => {
+        if (!disposed) stop = animateDialog(dialog);
+      });
+    }
+    return () => {
+      disposed = true;
+      stop?.();
+      dialog.close();
+    };
   }, []);
 
   return (

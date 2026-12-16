@@ -12,6 +12,7 @@ export function playIntro() {
   function finish() {
     events.abort();
     delete root.dataset.intro;
+    window.dispatchEvent(new Event("portfolio:intro-end"));
   }
 
   if (motion.matches || window.scrollY > 0) {
@@ -45,6 +46,7 @@ export function playIntro() {
     boot.style.setProperty("--screen-height", String(target.height * 1.45 / boot.clientHeight));
     boot.style.setProperty("--smile-size", String(target.width * 0.59 / face.getBoundingClientRect().width));
     root.dataset.intro = "reveal";
+    window.dispatchEvent(new Event("portfolio:reveal"));
     const end = window.setTimeout(finish, 1150);
     signal.addEventListener("abort", () => clearTimeout(end));
   });

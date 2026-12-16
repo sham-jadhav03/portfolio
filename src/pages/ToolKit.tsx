@@ -3,7 +3,7 @@ import { SectionHeading } from "../components/Brand";
 
 const groups = [
   { name: "Languages", Icon: Braces, items: ["TypeScript", "JavaScript", "Python", "Java", "SQL"] },
-  { name: "Backend", Icon: Server, items: ["Node.js", "Express", "FastAPI", "REST APIs", "JWT & RBAC"] },
+  { name: "Backend", Icon: Server, items: ["Node.js", "Bun.js", "Express", "FastAPI", "REST APIs", "JWT & RBAC"] },
   { name: "Real-time systems", Icon: Radio, items: ["WebSockets", "Socket.io", "SSE", "Yjs", "Redis Streams", "BullMQ"] },
   { name: "Data & infrastructure", Icon: Database, items: ["PostgreSQL", "MongoDB", "Redis", "Elasticsearch", "Docker", "AWS"] },
   { name: "AI engineering", Icon: BrainCircuit, items: ["LangChain", "LangGraph", "RAG", "Gemini API", "ChromaDB", "LangSmith", "Langfuse"] },

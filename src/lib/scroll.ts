@@ -1,5 +1,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { connectIntro, highlightBio, revealHeading } from "./lettering";
+import { animateTechStrip } from "./techStrip";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,6 +27,9 @@ export function mountScroll() {
     return () => events.abort();
   });
   media.add("(prefers-reduced-motion: no-preference)", () => {
+    const disconnectIntro = connectIntro();
+    const stopStrip = animateTechStrip();
+    highlightBio();
     gsap.to(".scroll-progress", {
       "--progress": 1, ease: "none",
       scrollTrigger: { start: 0, end: "max", scrub: true },
@@ -49,19 +54,32 @@ export function mountScroll() {
     }
 
     // Only animate new arrivals. Keep restored scroll positions and deep links readable.
-    const rows = ".section-heading, .project, .role, .skill, .bio, .milestones article, .contact h2";
+    const rows = ".section-heading, .project, .role, .skill, .milestones article, .contact h2";
     for (const row of document.querySelectorAll(rows)) {
       if (row.getBoundingClientRect().top < window.innerHeight) continue;
       const sequence = gsap.timeline({
         defaults: { ease: "power3.out", duration: 0.62 },
         scrollTrigger: { trigger: row, start: "top bottom", once: true, fastScrollEnd: true },
       });
-      if (row.matches(".tile")) {
-        sequence.from(row, { "--crop": "68%", duration: 0.82 });
+      if (row.matches(".section-heading, .contact h2")) {
+        revealHeading(row, sequence);
+      } else if (row.matches(".tile")) {
+        sequence.from(row, { "--crop": "88%", duration: 0.85 })
+          .from(row.querySelector(".project-body"), {
+            opacity: 0, y: 18, clearProps: "transform,opacity",
+          }, 0.12);
+      } else if (row.matches(".role")) {
+        sequence.from(row, { "--rule-width": "0%", duration: 0.75 })
+          .from(row.querySelectorAll("h3, .mono, h4, p:not(.mono), .contributions"), {
+            opacity: 0, y: 17, stagger: 0.065, clearProps: "transform,opacity",
+          }, 0.06);
       } else if (row.matches(".skill")) {
         sequence.from(row.querySelectorAll("h3, li"), {
           y: 14, opacity: 0, stagger: 0.035, clearProps: "transform,opacity",
         });
+      } else if (row.closest(".milestones")) {
+        sequence.from(row.querySelector("svg"), { scale: 0.4, rotation: -25, ease: "back.out(2)" })
+          .from(row.querySelectorAll("h3, p"), { opacity: 0, x: 18, stagger: 0.07, clearProps: "transform,opacity" }, 0);
       } else {
         sequence.from(row, { y: 26, opacity: 0, clearProps: "transform,opacity" });
       }
@@ -70,7 +88,11 @@ export function mountScroll() {
     // The grid/list control changes the position of every section after Work.
     const observer = new ResizeObserver(() => ScrollTrigger.refresh());
     observer.observe(document.getElementById("work")!);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      stopStrip();
+      disconnectIntro();
+    };
   });
   return () => media.revert();
 }
