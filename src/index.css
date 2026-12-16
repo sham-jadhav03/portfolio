@@ -226,8 +226,9 @@ h1 {
   top: 24%;
   width: 28%;
   height: 24%;
-  display: grid;
-  place-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: white;
   font: 600 clamp(28px, 4.3vw, 62px)/1 var(--mono);
   letter-spacing: -.06em;

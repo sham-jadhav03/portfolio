@@ -2,7 +2,7 @@
 
 [Public portfolio](https://portfolio.shamdev.workers.dev/) for a full-stack developer focused on backend systems and AI applications.
 
-Built with React, TypeScript, Vite and CSS. The production build includes static HTML and hydrates in the browser. Fonts and illustrations are served locally.
+Built with React, TypeScript, Vite, CSS and GSAP. The production build includes static HTML and hydrates in the browser. Fonts and illustrations are served locally.
 
 ## Develop
 
@@ -34,6 +34,15 @@ Deploy the contents of `dist/` to a static host. The build script renders the sa
 - The computer illustration opens quick navigation. Press Ctrl/⌘ + K to open it, type to narrow the results, and press Enter to visit the first match. Escape closes the menu or an open project.
 - The theme follows the system preference on first visit. The theme control and optional hover sounds save preferences locally. Motion respects the visitor’s reduced-motion setting.
 
+## Motion
+
+- Open the homepage without a fragment to see the intro. Click, scroll or press a key to skip, or use **Replay intro** in the footer. Links such as `/#work` bypass the intro.
+- The pixel smile lives in `index.html`. The handoff to the computer uses the screen position measured in `src/lib/intro.ts` and the keyframes in `src/motion.css`. The segmented bar is decorative.
+- `src/lib/scroll.ts` loads [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) for artwork, project reveals and the reading progress line. The browser handles scrolling and anchor links. When reduced motion is enabled on arrival, the intro and GSAP download are skipped.
+- The theme and project layout switches use [View Transitions](https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition) in supporting browsers and switch immediately elsewhere.
+
 ## Visual references
 
 The original implementation takes layout inspiration from [Crouwel](https://www.framer.com/marketplace/templates/crouwel/) and the concise project summaries on [Brittany Chiang’s portfolio](https://brittanychiang.com/). [Geist](https://vercel.com/font) Sans and Mono come from Fontsource. Icons use Lucide and Simple Icons. See [artwork notes](ARTWORK.md) for the illustration prompts.
+
+The intro draws on [Goodgrowth’s boot sequence](https://tympanus.net/codrops/2026/08/27/goodgrowth-boot-sequences-spinning-discs-and-the-art-of-the-portfolio/) and [Jonas Reymondin’s pixel animation](https://tympanus.net/codrops/2026/03/16/jonas-reymondins-portfolio-reclaiming-the-ui-eye-through-systems-code-and-pixel-motion/).

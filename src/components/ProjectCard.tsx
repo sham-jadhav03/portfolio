@@ -35,6 +35,7 @@ export default function ProjectCard({ project, number, compact, onOpen }: CardPr
         <div className={`cover ${project.cover}`} aria-hidden="true">
           <span className="cover-art" />
           <span className="mono">{project.area}</span>
+          <span className="case-cue">View case study <ArrowUpRight size={15} /></span>
         </div>
       )}
       {compact && <span className="index mono">{String(number).padStart(2, "0")}</span>}

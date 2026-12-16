@@ -27,9 +27,9 @@ export default function Home() {
             <span className="location"><MapPin size={15} aria-hidden="true" /> India</span>
           </div>
           <h1 id="name">
-            Ghansham<br />
+            <span className="name-line">Ghansham</span><br />
             <span className="surname">
-              Jadhav<span className="period">.</span>
+              <span className="name-line">Jadhav<span className="period">.</span></span>
               <svg viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true">
                 <path fill="currentColor" d="M3 19C63 6 230-8 342 8Q352 10 346 14C228 7 145 12 10 25Q-3 27 3 19Z" />
                 <path fill="currentColor" d="M65 22C162 9 259 13 305 19Q310 21 303 22C223 18 155 18 68 26Z" />

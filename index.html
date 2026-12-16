@@ -44,6 +44,18 @@
                 document.documentElement.dataset.theme = "dark";
             }
         } catch { /* Local storage may be disabled. */ }
+
+        // Start before the first paint. Never cover deep links or restored pages.
+        if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matches
+            && performance.getEntriesByType("navigation")[0]?.type !== "back_forward") {
+            document.documentElement.dataset.intro = "loading";
+            // Leave the static page usable even if the application fails to load.
+            setTimeout(() => {
+                if (document.documentElement.dataset.intro === "loading") {
+                    delete document.documentElement.dataset.intro;
+                }
+            }, 2400);
+        }
     </script>
 
     <script type="application/ld+json">
@@ -63,6 +75,19 @@
 </head>
 
 <body>
+    <button id="boot" type="button" hidden aria-label="Skip intro">
+        <span class="boot-glass"></span>
+        <span class="boot-details">
+            <span class="boot-mark">GJ.</span>
+            <span class="boot-skip">Skip intro ↗</span>
+            <span class="boot-signature">Ghansham Jadhav<span class="boot-meter"></span></span>
+        </span>
+        <svg class="boot-face" viewBox="0 0 100 70" fill="currentColor" aria-hidden="true">
+            <path d="M22 0h10v21H22z" />
+            <path class="boot-eye" d="M72 0h10v21H72z" />
+            <path d="M0 35h10v9h10v9h10v8h40v-8h10v-9h10v-9h10v9H90v9H80v8H70v9H30v-9H20v-8H10v-9H0z" />
+        </svg>
+    </button>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
 </body>

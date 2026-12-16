@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import "./index.css";
+import "./motion.css";
 import App from "./app/App";
 
 const root = document.getElementById("root")!;

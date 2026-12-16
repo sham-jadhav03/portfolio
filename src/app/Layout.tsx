@@ -1,23 +1,29 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowUp, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Menu, Moon, RotateCcw, Sun, X } from "lucide-react";
 import Brand from "../components/Brand";
 import SoundToggle from "../components/SoundToggle";
 import { RESUME_URL, SECTIONS } from "../data/profile";
+import { playIntro, replayIntro } from "../lib/intro";
+import { transition } from "../lib/transition";
 
 function ThemeButton() {
-  function toggleTheme() {
+  function toggleTheme(button: HTMLButtonElement) {
     const root = document.documentElement;
     const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem("portfolio.theme", next);
-    } catch {
-      // Still allow theme changes in browsers with storage disabled.
-    }
+    const { x, y, width, height } = button.getBoundingClientRect();
+    root.style.setProperty("--theme-origin", `${x + width / 2}px ${y + height / 2}px`);
+    transition("theme", () => {
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("portfolio.theme", next);
+      } catch {
+        // Still allow theme changes in browsers with storage disabled.
+      }
+    });
   }
 
   return (
-    <button type="button" onClick={toggleTheme} className="icon-button theme-toggle">
+    <button type="button" onClick={(event) => toggleTheme(event.currentTarget)} className="icon-button theme-toggle">
       <Moon size={20} aria-hidden="true" />
       <span className="sr-only">Switch to dark mode</span>
       <Sun size={21} aria-hidden="true" />
@@ -31,6 +37,30 @@ export default function Layout({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (document.documentElement.dataset.intro === "loading") return playIntro();
+  }, []);
+
+  useEffect(() => {
+    let disposed = false;
+    let cleanup: (() => void) | undefined;
+    const allowed = matchMedia("(prefers-reduced-motion: no-preference)");
+    function loadMotion() {
+      if (!allowed.matches) return;
+      allowed.removeEventListener("change", loadMotion);
+      void import("../lib/scroll").then(({ mountScroll }) => {
+        if (!disposed) cleanup = mountScroll();
+      });
+    }
+    allowed.addEventListener("change", loadMotion);
+    loadMotion();
+    return () => {
+      disposed = true;
+      allowed.removeEventListener("change", loadMotion);
+      cleanup?.();
+    };
+  }, []);
 
   useEffect(() => {
     const sections = SECTIONS.map(({ id }) => document.getElementById(id));
@@ -75,6 +105,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     <>
       <a href="#main" className="skip-link">Skip to content</a>
       <header className="site-header" ref={header}>
+        <span className="scroll-progress" aria-hidden="true" />
         <div className="container header-row" onClick={(event) => {
           if ((event.target as Element).closest("a")) setMenuOpen(false);
         }}>
@@ -111,6 +142,9 @@ export default function Layout({ children }: { children: ReactNode }) {
       <main id="main">{children}</main>
       <footer className="container site-footer">
         <span>© {new Date().getFullYear()} Ghansham Jadhav</span>
+        <button type="button" className="replay" onClick={replayIntro}>
+          <RotateCcw size={15} aria-hidden="true" /> Replay intro
+        </button>
         <SoundToggle />
         <a href="#home">Back to top <ArrowUp size={15} aria-hidden="true" /></a>
       </footer>
