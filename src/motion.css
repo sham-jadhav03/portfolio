@@ -96,6 +96,13 @@
 /* Mask each name line independently and sweep the ink underneath it. */
 .name-line, .surname .period, .contact h2 .period { display: inline-block; }
 .name-line, .heading-text { white-space: nowrap; }
+#name { --separation: 0; --retract: 0%; }
+#name > .name-line { translate: calc(-1 * min(4vw, .42em) * var(--separation)) 0; }
+.surname {
+  display: inline-block;
+  translate: calc(.58em * var(--separation)) 0;
+}
+.surname svg { clip-path: inset(0 var(--retract) 0 0); }
 [data-lettering] .name-line, .title-word-mask {
   overflow: clip;
   overflow-clip-margin: .14em;
@@ -196,9 +203,29 @@
   .contact-arrow { display: none; }
 }
 .section-heading svg { transition: color .18s; }
-.project { --crop: 0%; }
-.tile .cover { clip-path: inset(0 0 var(--crop) round 18px); }
+.project { --crop: 0%; --zoom: 1; --pitch: 0deg; }
+.tile .cover {
+  clip-path: inset(0 0 var(--crop) round 18px);
+  transform: perspective(1100px) rotateX(var(--pitch)) scale(var(--zoom));
+}
 .cover-art { translate: 0 var(--art-y, 0%); }
+
+/* A blue margin mark follows the current row without moving its contents. */
+:is(.role, .skill, .project.row) { position: relative; --read: 0; }
+:is(.role, .skill, .project.row)::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 1px auto 0 max(-20px, -3vw);
+  width: min(30%, 300px);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--blue) 8%, transparent), transparent);
+  border-left: 3px solid var(--blue);
+  opacity: var(--read);
+  scale: 1 calc(.35 + .65 * var(--read));
+}
+:is(.role, .skill, .project.row) h3 {
+  color: color-mix(in srgb, var(--blue) calc(var(--read) * 100%), var(--ink));
+}
 .case-cue {
   position: absolute;
   pointer-events: none;
@@ -216,6 +243,74 @@
   opacity: 0;
 }
 .tile:has(h3 button:focus-visible) .case-cue { opacity: 1; }
+.cursor-ring { display: none; }
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  #root { cursor: url("/cursor-arrow.svg") 3 3, auto; }
+  #root :is(a, button) { cursor: url("/cursor-hand.svg") 11 3, pointer; }
+  #root :is(p, input, textarea, [contenteditable]) { cursor: text; }
+  .cursor-ring {
+    position: fixed;
+    display: block;
+    left: -15px;
+    top: -15px;
+    width: 30px;
+    height: 30px;
+    z-index: 8;
+    pointer-events: none;
+  }
+  .cursor-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--blue) 56%, transparent);
+    opacity: 0;
+    scale: .65;
+    transition: opacity .18s, scale .24s, background-color .24s, border-color .24s;
+  }
+  .cursor-ring[data-zone]::before { opacity: .72; scale: 1; }
+  .cursor-ring[data-zone="link"]::before {
+    opacity: 1;
+    scale: 1.46;
+    background: color-mix(in srgb, var(--blue) 8%, transparent);
+    border-color: var(--blue);
+  }
+  .cursor-ring[data-zone="name"]::before {
+    scale: 1.78;
+    opacity: 1;
+    border-color: #9adaffb3;
+    box-shadow: 0 0 12px #3577ff55, inset 0 0 9px #85f0ff55;
+  }
+  .cursor-ring[data-pressed]::before { scale: .74; transition-duration: .09s; }
+  [data-intro] .cursor-ring, body:has(dialog[open]) .cursor-ring { opacity: 0; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  /* The original type stays selectable under a soft, masked copy of the ink. */
+  #name { width: fit-content; }
+  .name-line { position: relative; }
+  .name-line[data-ink]::after {
+    content: attr(data-ink) / "";
+    position: absolute;
+    inset: -.24em;
+    padding: .24em;
+    pointer-events: none;
+    user-select: none;
+    color: var(--blue);
+    text-shadow: 0 0 .085em #4185ff91, 0 0 .24em #305bff69;
+    mask-image: radial-gradient(circle 1.68em at calc(var(--light-x, 0px) + .24em) calc(var(--light-y, 0px) + .24em),
+      black 0%, #000e 29%, #0006 60%, transparent);
+    opacity: 0;
+    transition: opacity .56s ease-out;
+  }
+  [data-theme="dark"] .name-line[data-ink]::after {
+    color: #9deaff;
+    text-shadow: 0 0 .08em #22bfffcc, 0 0 .25em #2860ff;
+  }
+  #name[data-glow] .name-line::after { opacity: 1; transition-duration: .14s; }
+  .surname svg { transition: filter .38s; }
+  #name[data-glow] .surname svg { filter: drop-shadow(0 0 6px #357aff88); }
+}
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .cover::before {
     content: "";

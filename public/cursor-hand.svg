@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="30" viewBox="0 0 28 30" shape-rendering="crispEdges">
+  <defs>
+    <path id="hand" d="M9 3h4v9h4v1h4v2h4v8h-2v4H11v-3H9v-2H7v-2H5v-2H3v-4h3v2h3Z"/>
+  </defs>
+  <use href="#hand" stroke="#142269" stroke-width="4"/>
+  <use href="#hand" stroke="#fff" stroke-width="2"/>
+  <use href="#hand" fill="#304aff"/>
+  <path fill="#fff" d="M13 12h1v5h-1zM17 13h1v5h-1zM21 15h1v4h-1z"/>
+  <path fill="#85dfff" d="M10 5h1v9h-1z"/>
+</svg>
