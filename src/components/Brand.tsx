@@ -6,6 +6,15 @@ export default function Brand() {
   );
 }
 
+export function MatrixLabel({ children }: { children: string }) {
+  return (
+    <span className="matrix-label">
+      <span>{children}</span>
+      <span aria-hidden="true" />
+    </span>
+  );
+}
+
 export function LinkedInIcon({ size = 22 }: { size?: number }) {
   return (
     <svg width={size} height={size} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">

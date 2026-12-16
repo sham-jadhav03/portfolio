@@ -19,10 +19,21 @@
 .boot-glass {
   background:
     repeating-linear-gradient(#081c7600 0 3px, #06178024 3px 4px),
-    radial-gradient(ellipse at center, #204aff, #0d28ee 70%, #091fc6);
+    radial-gradient(ellipse at center, #234bff 0%, #122dea 46%, #071588 82%, #030941);
 }
-.boot-face { width: clamp(108px, 17vmin, 180px); filter: drop-shadow(0 0 12px #ffffff38); }
-.boot-eye { transform-box: fill-box; transform-origin: center; animation: wink .23s .28s both; }
+.boot-rain {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image: radial-gradient(ellipse at center, transparent 18%, #000a 62%, #000 92%);
+}
+.boot-face {
+  position: relative;
+  width: clamp(108px, 17vmin, 180px);
+  filter: drop-shadow(0 0 14px #cdeeff66);
+}
+[data-intro="loading"] .boot-face { animation: power-on .29s cubic-bezier(.2,.8,.22,1) backwards; }
+.boot-eye { transform-box: fill-box; transform-origin: center; animation: wink .23s .36s both; }
 .boot-details { --edge: clamp(24px, 4vw, 64px); }
 .boot-mark, .boot-skip, .boot-signature { position: absolute; }
 .boot-mark {
@@ -49,13 +60,21 @@
   margin-top: 14px;
   background: linear-gradient(white 0 0) left / 0% 100% no-repeat #ffffff36;
   mask-image: repeating-linear-gradient(90deg, black 0 8px, transparent 8px 10px);
-  animation: load .72s steps(18) both;
+  animation: load .9s steps(18) both;
+}
+.boot-name { display: inline-block; white-space: nowrap; }
+[data-intro="loading"] .boot-name { animation: draw-ink .55s .12s steps(15) backwards; }
+@keyframes power-on {
+  from { opacity: 0; transform: scale(.1, .025); }
+  36% { opacity: 1; transform: scale(1.12, .04); }
+  80% { transform: scale(.98, 1.06); }
 }
 @keyframes load { to { background-size: 100% 100%; } }
 @keyframes wink { 45%, 62% { transform: scaleY(.25); } }
 
 [data-intro="reveal"] #boot { pointer-events: none; animation: leave-screen .64s both; }
 [data-intro="reveal"] .boot-details { animation: fade-out .14s both; }
+[data-intro="reveal"] .boot-rain { animation: fade-out .31s both; }
 [data-intro="reveal"] .boot-glass,
 [data-intro="reveal"] .boot-face { animation: dock .64s cubic-bezier(.76, 0, .16, 1) both; }
 [data-intro="reveal"] .boot-face { animation-name: dock-face; }
@@ -110,6 +129,68 @@
   transform-origin: left;
 }
 .computer { --drift: 0%; translate: 0 var(--drift); }
+.screen-rain {
+  position: absolute;
+  z-index: 1;
+  width: 39%;
+  height: 38%;
+  left: 25.8%;
+  top: 15.8%;
+  transform: rotate(2deg) skewX(-2deg);
+  border-radius: 18%;
+  pointer-events: none;
+  opacity: 0;
+  mask-image: radial-gradient(ellipse, #000 58%, #0008 72%, transparent 82%);
+}
+@keyframes terminal-rain {
+  0%, 100% { opacity: 0; }
+  9%, 80% { opacity: .95; }
+}
+.screen-rain[data-active] { animation: terminal-rain 3.6s both; }
+.screen-rain[data-active] + .screen-hint { opacity: 1; }
+.matrix-label { display: inline-block; position: relative; white-space: nowrap; }
+.matrix-label > [aria-hidden] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  text-align: left;
+}
+.matrix-label[data-decoding] > :first-child { opacity: 0; }
+.cipher-code { color: var(--blue); font-family: var(--mono); font-size: .85em; }
+.hero-status .cipher-code { font-size: 1em; }
+
+/* Connect the milestones and trace the final invitation in the same blue ink. */
+.milestones article { --trace: 1; }
+.milestones article:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 38px;
+  bottom: -43px;
+  width: 2px;
+  background: var(--blue);
+  opacity: .6;
+  transform: scaleY(var(--trace));
+  transform-origin: top;
+}
+.milestones article + article:not(:last-child)::after { top: 61px; }
+.email-row { width: fit-content; max-width: 100%; margin-inline: auto; }
+.contact-arrow {
+  position: absolute;
+  right: calc(100% + 22px);
+  bottom: -10%;
+  width: clamp(80px, 10vw, 165px);
+  color: var(--blue);
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.contact-arrow path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+@media (max-width: 760px) {
+  .contact-arrow { display: none; }
+}
 .section-heading svg { transition: color .18s; }
 .project { --crop: 0%; }
 .tile .cover { clip-path: inset(0 0 var(--crop) round 18px); }
@@ -132,6 +213,45 @@
 }
 .tile:has(h3 button:focus-visible) .case-cue { opacity: 1; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: radial-gradient(circle at var(--cue-x, 50%) var(--cue-y, 50%), #fffc, #fff0 54%);
+    transition: opacity .3s;
+  }
+  .cover[data-pointed]::before { opacity: .68; }
+  .project:has(button:hover) .cover[data-pointed] .cover-art {
+    transform: perspective(720px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(1.06);
+  }
+  .tags li {
+    transition: translate .2s, background-color .2s, color .2s;
+  }
+  .tags li:hover {
+    translate: 0 -3px;
+    background: color-mix(in srgb, var(--blue) 11%, var(--paper));
+    color: var(--blue);
+  }
+  .hero-actions .button, .button.resume {
+    position: relative;
+    overflow: hidden;
+    transition: translate .22s, color .18s, background-color .2s, box-shadow .22s;
+  }
+  .hero-actions .button:hover, .button.resume:hover { translate: 0 -3px; }
+  .button.primary:hover { box-shadow: 0 7px 18px #203cff38; }
+  .hero-actions .button::after, .button.resume::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 32%, #fff4 50%, transparent 65%);
+    transform: translateX(-110%);
+    pointer-events: none;
+  }
+  .hero-actions .button:hover::after, .button.resume:hover::after {
+    transform: translateX(110%);
+    transition: transform .55s;
+  }
   .case-cue {
     scale: .85;
     transition: opacity .16s, scale .2s, translate .18s ease-out;

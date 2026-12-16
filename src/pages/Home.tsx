@@ -1,9 +1,9 @@
-import { ArrowDown, ArrowUpRight, MapPin} from "lucide-react";
+import { ArrowDown, ArrowUpRight, MapPin, Pause, Play } from "lucide-react";
 import {
   SiBun, SiDocker, SiGithub, SiMongodb, SiNextdotjs, SiNodedotjs, SiPostgresql, SiPython,
-  SiReact, SiTypescript, SiKubernetes, SiRedis, 
+  SiReact, SiTypescript, SiKubernetes, SiRedis,
 } from "@icons-pack/react-simple-icons";
-import { LinkedInIcon } from "../components/Brand";
+import { LinkedInIcon, MatrixLabel } from "../components/Brand";
 import Computer from "../components/Computer";
 import { GITHUB_URL, LINKEDIN_URL } from "../data/profile";
 
@@ -19,6 +19,7 @@ const STACK = [
   { Icon: SiDocker, name: "Docker" },
   { Icon: SiKubernetes, name: "Kubernetes" },
   { Icon: SiRedis, name: "Redis" },
+  { Icon: null, name: "AWS" },
 ];
 
 function TechStrip() {
@@ -37,7 +38,10 @@ function TechStrip() {
             </ul>
           </div>
         </div>
-       
+        <button type="button" className="stack-toggle icon-button" aria-label="Pause technology strip">
+          <Pause size={15} fill="currentColor" aria-hidden="true" />
+          <Play size={15} fill="currentColor" aria-hidden="true" />
+        </button>
       </div>
     </div>
   );
@@ -49,7 +53,7 @@ export default function Home() {
       <div className="hero container">
         <div className="intro">
           <div className="hero-status mono">
-            <span className="status-dot" /> Available for work
+            <span className="status-dot" /> <MatrixLabel>Available for work</MatrixLabel>
             <span className="location"><MapPin size={15} aria-hidden="true" /> India</span>
           </div>
           <h1 id="name" aria-label="Ghansham Jadhav">

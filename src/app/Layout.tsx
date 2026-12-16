@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUp, ArrowUpRight, Menu, Moon, RotateCcw, Sun, X } from "lucide-react";
-import Brand from "../components/Brand";
+import Brand, { MatrixLabel } from "../components/Brand";
 import SoundToggle from "../components/SoundToggle";
 import { RESUME_URL, SECTIONS } from "../data/profile";
 import { playIntro, replayIntro } from "../lib/intro";
@@ -130,7 +130,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <nav id="navigation" className={menuOpen ? "open" : ""} aria-label="Main">
             {SECTIONS.map(({ id, label }) => (
               <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>
-                {label}
+                <MatrixLabel>{label}</MatrixLabel>
                 <svg viewBox="0 0 55 7" aria-hidden="true" preserveAspectRatio="none">
                   <path d="M1 5Q23 0 53 3" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
                 </svg>

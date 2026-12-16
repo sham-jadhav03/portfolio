@@ -1,3 +1,5 @@
+import { startMatrix } from "./matrix";
+
 // The overlay sits outside React so it can paint while the main bundle loads.
 export function playIntro() {
   const root = document.documentElement;
@@ -21,6 +23,10 @@ export function playIntro() {
   }
 
   root.dataset.intro = "loading";
+  const rain = boot.querySelector<HTMLCanvasElement>(".boot-rain")!;
+  const stopRain = startMatrix(rain);
+  rain.addEventListener("animationend", stopRain, { once: true, signal });
+  signal.addEventListener("abort", stopRain);
   boot.addEventListener("click", finish, { signal });
   window.addEventListener("keydown", finish, { signal });
   window.addEventListener("wheel", finish, { signal, passive: true });
@@ -37,14 +43,16 @@ export function playIntro() {
     if (root.dataset.intro !== "loading" || window.scrollY > 0) return finish();
     // Measure the screen on the rendered illustration, including mobile sizing.
     const target = screen.getBoundingClientRect();
-    if (!target.width || target.top >= window.innerHeight) return finish();
-    const x = target.left + target.width / 2 - boot.clientWidth / 2;
-    const y = target.top + target.height / 2 - boot.clientHeight / 2;
+    if (!target.width || !boot.clientWidth || !boot.clientHeight) return finish();
+    // On short screens close the CRT in place if the illustration is below the fold.
+    const dock = target.bottom <= window.innerHeight;
+    const x = dock ? target.left + target.width / 2 - boot.clientWidth / 2 : 0;
+    const y = dock ? target.top + target.height / 2 - boot.clientHeight / 2 : 0;
     boot.style.setProperty("--screen-x", x + "px");
     boot.style.setProperty("--screen-y", y + "px");
-    boot.style.setProperty("--screen-width", String(target.width * 1.35 / boot.clientWidth));
-    boot.style.setProperty("--screen-height", String(target.height * 1.45 / boot.clientHeight));
-    boot.style.setProperty("--smile-size", String(target.width * 0.59 / face.getBoundingClientRect().width));
+    boot.style.setProperty("--screen-width", dock ? String(target.width * 1.35 / boot.clientWidth) : "0.6");
+    boot.style.setProperty("--screen-height", dock ? String(target.height * 1.45 / boot.clientHeight) : "0.005");
+    boot.style.setProperty("--smile-size", dock ? String(target.width * 0.59 / face.getBoundingClientRect().width) : "0");
     root.dataset.intro = "reveal";
     window.dispatchEvent(new Event("portfolio:reveal"));
     const end = window.setTimeout(finish, 1150);

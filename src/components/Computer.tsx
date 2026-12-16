@@ -68,6 +68,7 @@ export default function Computer() {
         aria-keyshortcuts="Control+k Meta+k"
       >
         <img src="/computer.webp" width="1374" height="1145" alt="" fetchPriority="high" />
+        <canvas className="screen-rain" aria-hidden="true" />
         <span className="screen-hint" aria-hidden="true">&gt;<span>_</span></span>
       </button>
       {open && <Launcher onClose={() => setOpen(false)} />}

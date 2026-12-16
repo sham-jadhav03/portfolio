@@ -76,11 +76,16 @@
 
 <body>
     <button id="boot" type="button" hidden aria-label="Skip intro">
-        <span class="boot-glass"></span>
+        <span class="boot-glass">
+            <canvas class="boot-rain" aria-hidden="true"></canvas>
+        </span>
         <span class="boot-details">
             <span class="boot-mark">GJ.</span>
             <span class="boot-skip">Skip intro ↗</span>
-            <span class="boot-signature">Ghansham Jadhav<span class="boot-meter"></span></span>
+            <span class="boot-signature">
+                <span class="boot-name">Ghansham Jadhav</span>
+                <span class="boot-meter"></span>
+            </span>
         </span>
         <svg class="boot-face" viewBox="0 0 100 70" fill="currentColor" aria-hidden="true">
             <path d="M22 0h10v21H22z" />

@@ -2,6 +2,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { connectIntro, highlightBio, revealHeading } from "./lettering";
 import { animateTechStrip } from "./techStrip";
+import { connectInteractions } from "./interactions";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,6 +19,8 @@ export function mountScroll() {
         const y = event.clientY - rect.top;
         cover.style.setProperty("--cue-x", x + "px");
         cover.style.setProperty("--cue-y", y + "px");
+        cover.style.setProperty("--tilt-x", (0.5 - y / rect.height) * 9 + "deg");
+        cover.style.setProperty("--tilt-y", (x / rect.width - 0.5) * 11 + "deg");
         cover.toggleAttribute("data-pointed", y >= 0 && y <= rect.height);
       }, { signal: events.signal });
       project.addEventListener("pointerleave", () => {
@@ -28,8 +31,22 @@ export function mountScroll() {
   });
   media.add("(prefers-reduced-motion: no-preference)", () => {
     const disconnectIntro = connectIntro();
+    const disconnectInteractions = connectInteractions();
     const stopStrip = animateTechStrip();
     highlightBio();
+
+    // Draw the connections between milestones, then lead the eye to the email.
+    for (const entry of document.querySelectorAll(".milestones article:not(:last-child)")) {
+      gsap.from(entry, {
+        "--trace": 0, ease: "none",
+        scrollTrigger: { trigger: entry, start: "top 78%", end: "bottom 60%", scrub: 0.3 },
+      });
+    }
+    gsap.timeline({
+      scrollTrigger: { trigger: ".contact", start: "top 86%", end: "clamp(top 44%)", scrub: 0.32 },
+    })
+      .from(".contact-arrow path:first-child", { strokeDashoffset: 1, ease: "none", duration: 0.8 })
+      .from(".contact-arrow path:last-child", { strokeDashoffset: 1, ease: "none", duration: 0.2 });
     gsap.to(".scroll-progress", {
       "--progress": 1, ease: "none",
       scrollTrigger: { start: 0, end: "max", scrub: true },
@@ -92,6 +109,7 @@ export function mountScroll() {
       observer.disconnect();
       stopStrip();
       disconnectIntro();
+      disconnectInteractions();
     };
   });
   return () => media.revert();
