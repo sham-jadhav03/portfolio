@@ -290,20 +290,13 @@
     translate: 0 calc(-.075em * var(--lift));
     color: color-mix(in srgb, var(--blue) calc(100% * var(--lift)), var(--ink));
     text-shadow: 0 .045em .14em color-mix(in srgb, var(--blue) calc(16% * var(--lift)), transparent);
-    transition: translate .36s cubic-bezier(.18,.82,.28,1.2), color .32s, text-shadow .32s;
   }
-  :root:not([data-intro]) #name[data-lit] .name-letter { transition-duration: .17s; }
-  .name-accent { transition: opacity .22s; }
   .name-accent path {
     stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset .24s ease-in;
+    stroke-dashoffset: var(--draw, 1);
   }
-  #name[data-lit] .name-accent { opacity: 1; }
-  #name[data-lit] .name-accent path { stroke-dashoffset: 0; transition: stroke-dashoffset .29s ease-out; }
-  #name[data-lit] .name-accent path:nth-child(2) { transition-delay: .05s; }
-  #name[data-lit] .name-accent path:nth-child(3) { transition-delay: .1s; }
 }
+@media print, (forced-colors: active) { .name-accent { display: none; } }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .cover::before {
     content: "";
