@@ -49,7 +49,7 @@ export function emblem(key: string) {
       break;
     }
   }
-  s.animate = ({ active, time, scroll, x }) => {
+  s.animate = ({ active, time, scroll, x, enter }) => {
     const turn = -0.28 + 0.21 * Math.sin(time * 1.5) + x * 0.19 + scroll * 0.55;
     item.rotation.set(key === "about" ? 0.46 : 0.26, turn, -0.09);
     item.position.y = Math.sin(time * 2.04) * 0.096;
@@ -57,7 +57,10 @@ export function emblem(key: string) {
     if (key === "work") detail.visible = time % 1.2 < 0.77;
     if (key === "experience") detail.rotation.x = -active * 0.28;
     if (key === "about") detail.rotation.z = Math.sin(time * 3) * 0.056;
-    if (key === "contact") detail.position.y = 0.085 * Math.sin(time * 2.9) + active * 0.32;
+    if (key === "contact") {
+      item.rotation.z += (1 - enter) * 0.64;
+      detail.position.y = 0.085 * Math.sin(time * 2.9) + active * 0.32 - (1 - enter) * 0.55;
+    }
   };
   return s;
 }

@@ -1,4 +1,4 @@
-import { MeshStandardMaterial, SphereGeometry, TorusGeometry, type Group } from "three";
+import { MathUtils, MeshStandardMaterial, SphereGeometry, TorusGeometry, type Group } from "three";
 import { blue, cream, gold, group, ink, mint, Studio, texture, type Frame } from "./studio";
 
 function folder(s: Studio, model: Group) {
@@ -20,9 +20,14 @@ function folder(s: Studio, model: Group) {
   s.box(bubble, [0, 0, 0], [1.86, 1.1, 0.36], mint, 0.18);
   s.box(bubble, [-0.48, -0.46, -0.02], [0.43, 0.45, 0.25], mint).rotation.z = 0.2;
   const dots = [-1, 0, 1].map(i => s.mesh(bubble, new SphereGeometry(0.113, 16, 10), ink, [i * 0.42, 0, 0.185]));
-  return ({ time, active }: Frame) => {
-    front.rotation.x = 0.14 + active * 0.13;
-    pages.forEach((page, i) => { page.position.y = 0.22 + 0.08 * Math.sin(time * 1.9 + i) + active * 0.42; });
+  return ({ time, active, enter }: Frame) => {
+    front.rotation.x = 0.14 + active * 0.13 + (1 - enter) * 0.44;
+    pages.forEach((page, i) => {
+      const slide = MathUtils.smoothstep(enter, i * 0.1, 0.72 + i * 0.12);
+      page.rotation.z = (1 - i) * (0.18 + (1 - slide) * 0.35);
+      page.position.y = 0.22 + 0.08 * Math.sin(time * 1.9 + i) + active * slide * 0.42 + (1 - slide) * 0.86;
+    });
+    bubble.scale.setScalar(MathUtils.smoothstep(enter, 0.42, 0.9));
     dots.forEach((dot, i) => { dot.position.y = 0.13 * Math.max(0, Math.sin(time * 3.5 - i * 0.95)) ** 4; });
   };
 }
@@ -37,12 +42,14 @@ function editor(s: Studio, model: Group) {
     [1.08, 0.77, 0.43], [0.68, 1.26], [1.32, 0.5], [0.93, 0.64], [0.56],
   ];
   const colors = ["#ff9065", "#ffdc66", "#96ceff", mint, "#bc95ff"];
-  lines.forEach((line, i) => {
+  const rows = lines.map((line, i) => {
+    const row = group(model, [-1.76, 0.57 - i * 0.38, 0.36]);
     let left = i > 0 && i < 4 ? -1.34 : -1.76;
     line.forEach((width, j) => {
-      s.box(model, [left + width / 2, 0.57 - i * 0.38, 0.36], [width, 0.119, 0.06], colors[(i+j) % 5]);
+      s.box(row, [left + 1.76 + width / 2, 0, 0], [width, 0.119, 0.06], colors[(i+j) % 5]);
       left += width + 0.18;
     });
+    return row;
   });
   const caret = s.box(model, [-1.04, -0.96, 0.37], [0.09, 0.25, 0.05], cream);
   const terminal = group(model, [1.6, -0.91, 0.8]);
@@ -51,9 +58,11 @@ function editor(s: Studio, model: Group) {
     s.box(terminal, [-0.27, 0.13 * i, 0.2], [0.456, 0.132, 0.08], cream).rotation.z = -0.72 * i;
   }
   s.box(terminal, [0.295, -0.26, 0.2], [0.5, 0.132, 0.08], cream);
-  return ({ time, active }: Frame) => {
-    caret.visible = time % 1.15 < 0.67;
-    terminal.rotation.z = -0.11 + 0.065 * Math.cos(time * 2) + active * 0.2;
+  return ({ time, active, enter }: Frame) => {
+    rows.forEach((row, i) => { row.scale.x = MathUtils.smoothstep(enter, 0.12 + i * 0.12, 0.4 + i * 0.12); });
+    caret.visible = enter > 0.87 && time % 1.15 < 0.67;
+    terminal.rotation.z = -0.11 + 0.065 * Math.cos(time * 2) + active * 0.2 - (1 - enter) * 1.3;
+    terminal.scale.setScalar(MathUtils.smoothstep(enter, 0.33, 0.87));
     terminal.position.y = -0.91 + Math.sin(time * 2) * 0.11;
     terminal.position.z = 0.8 + active * 0.49;
   };
@@ -91,9 +100,10 @@ function globe(s: Studio, model: Group) {
   s.mesh(orbit, new TorusGeometry(2.24, 0.032, 8, 84), cream, [0,0,0]);
   const satellite = group(orbit);
   s.mesh(satellite, new SphereGeometry(0.215, 24, 12), gold, [2.24, 0, 0]);
-  return ({ time, active }: Frame) => {
-    earth.rotation.y = time * 0.31 + active * 0.75;
-    satellite.rotation.z = -time * 0.96 - active * 0.75;
+  return ({ time, active, scroll }: Frame) => {
+    earth.rotation.y = time * 0.31 + active * 0.75 + scroll * 2.6;
+    orbit.rotation.z = scroll * 1.08;
+    satellite.rotation.z = -time * 0.96 - active * 0.75 - scroll * 2.6;
   };
 }
 
@@ -111,10 +121,14 @@ function server(s: Studio, model: Group) {
   s.box(lock, [0, -0.11, 0], [1.39, 1.13, 0.39], gold, 0.18);
   s.mesh(lock, new SphereGeometry(0.14, 24, 12), ink, [0, 0, 0.157]);
   s.box(lock, [0, -0.18, 0.195], [0.123, 0.238, 0.068], ink);
-  return ({ time, active }: Frame) => {
+  return ({ time, active, enter }: Frame) => {
     drives.forEach((unit, i) => {
+      const slide = 1 - MathUtils.smoothstep(enter, i * 0.15, 0.54 + i * 0.15);
+      unit.position.x = slide * (i === 1 ? 2.35 : -2.35);
+      unit.rotation.y = slide * 0.65;
       unit.position.y = (i - 1) * (1.02 + active * 0.23) + Math.sin(time * 2.5 + i) * 0.045;
     });
+    lock.scale.setScalar(MathUtils.smoothstep(enter, 0.58, 0.97));
     lock.rotation.z = Math.sin(time * 1.9) * 0.105;
     lock.position.x = 0.56 + active * 0.44;
   };
@@ -132,10 +146,13 @@ export function project(key: keyof typeof projects) {
   const shadow = s.shadow(s.root, [0, -1.97, -0.22], 5.45, 1.65);
   shadow.rotation.x = -1.03;
   s.animate = frame => {
-    const { x, y, time, active, scroll } = frame;
-    model.rotation.set(0.22 + y * 0.14 + scroll * 0.075, -0.32 + x * 0.34 + Math.sin(time * 0.89) * 0.095, 0.04);
+    const { x, y, time, active, scroll, enter } = frame;
+    const arrival = 1 - MathUtils.smoothstep(enter, 0, 0.92);
+    const turn = -0.32 + x * 0.34 + Math.sin(time * 0.89) * 0.095;
+    model.rotation.set(0.22 + y * 0.14 + scroll * 0.075, turn - arrival * 0.64, 0.04);
     model.position.y = Math.sin(time * 1.75) * 0.092 + active * 0.098;
-    model.scale.setScalar(1 + active * 0.05);
+    model.scale.setScalar(1 + active * 0.05 - arrival * 0.37);
+    shadow.scale.x = 1 - arrival * 0.63;
     star.rotation.y = time * 1.67;
     animate(frame);
   };

@@ -24,7 +24,7 @@ function monitor(studio: Studio, body: Group, rain: HTMLCanvasElement) {
   ctx.roundRect(0, 0, 448, 320, 42);
   ctx.clip();
 
-  return ({ time, x, y }: Frame) => {
+  return ({ time, x, y, scroll }: Frame) => {
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, 448, 320);
     ctx.fillStyle = "#071a812b";
@@ -42,7 +42,7 @@ function monitor(studio: Studio, body: Group, rain: HTMLCanvasElement) {
       ctx.fillText(time % 0.84 < 0.52 ? ">_" : ">", 155, 192);
     } else {
       // The same pixel proportions as the boot smile, with a short eyelid blink.
-      ctx.translate(123 + x * 27, 88 + y * 16 + Math.sin(time * 1.9) * 3);
+      ctx.translate(123 + x * 27, 88 + y * 16 + Math.sin(time * 1.9) * 3 + Math.max(0, scroll) * 28);
       const blink = Math.min(1, Math.abs(time % 4.6 - 3.75) * 9);
       for (const eye of [43, 141]) ctx.fillRect(eye, 17 * (1 - blink), 21, 8 + 35 * blink);
       for (let i = 0; i < 3; i++) {
@@ -153,7 +153,7 @@ export function computer(rain: HTMLCanvasElement) {
   ];
   s.animate = frame => {
     const { time, x, y, scroll, active, dark } = frame;
-    desk.rotation.set(0.245 + 0.047 * y, -0.29 + x * 0.115 + Math.sin(time * 0.72) * 0.038 + scroll * 0.09, 0);
+    desk.rotation.set(0.245 + 0.047 * y, -0.29 + x * 0.115 + Math.sin(time * 0.72) * 0.038 + scroll * 0.24, 0);
     body.rotation.x = -active * 0.038;
     stars.forEach((star, i) => {
       star.rotation.y = time * (i + 2) * 0.58;

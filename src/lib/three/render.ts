@@ -2,6 +2,7 @@ import { WebGLRenderer } from "three";
 import { computer } from "./computer";
 import { emblem } from "./emblems";
 import { project, projects } from "./projects";
+import { wave } from "./wave";
 import type { Frame, Studio } from "./studio";
 
 interface Slot {
@@ -14,6 +15,7 @@ interface Slot {
 
 function createModel(canvas: HTMLCanvasElement) {
   const key = canvas.dataset.model!;
+  if (key === "wave") return wave(canvas);
   if (key === "computer") return computer(document.querySelector<HTMLCanvasElement>(".screen-rain")!);
   if (key in projects) return project(key as keyof typeof projects);
   return emblem(canvas.closest("section")!.id);
@@ -42,7 +44,8 @@ export function renderArtwork(context: WebGL2RenderingContext, events: AbortCont
     const height = canvas.clientHeight;
     if (!width || !height) return;
     const scene = slot.model ??= createModel(canvas);
-    const ratio = Math.min(window.devicePixelRatio, 2, 950 / width, 800 / height);
+    const wave = canvas.dataset.model === "wave";
+    const ratio = Math.min(window.devicePixelRatio, wave ? 1.25 : 2, wave ? 1280 / width : 950 / width, 800 / height);
     const w = Math.round(width * ratio);
     const h = Math.round(height * ratio);
     if (w !== canvas.width || h !== canvas.height || !canvas.hasAttribute("data-ready")) {
@@ -58,12 +61,15 @@ export function renderArtwork(context: WebGL2RenderingContext, events: AbortCont
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
     const range = canvas.dataset.model === "computer" ? window.innerWidth : Math.max(rect.width, 160);
-    const ease = 1 - Math.exp(-dt * 8);
+    const ease = canvas.hasAttribute("data-ready") ? 1 - Math.exp(-dt * 8) : 1;
     const hot = (pointer && target.matches(":hover")) || target.matches(":focus-visible, :focus-within");
     frame.x += ((pointer ? clamp(2 * (pointer.x - cx) / range) : 0) - frame.x) * ease;
     frame.y += ((pointer ? clamp(2 * (pointer.y - cy) / range) : 0) - frame.y) * ease;
     frame.active += (Number(hot) - frame.active) * ease;
     frame.scroll += (clamp(1 - 2 * cy / window.innerHeight) - frame.scroll) * ease;
+    const travel = Math.min(rect.height * 1.35, window.innerHeight * 0.55);
+    const enter = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / Math.max(1, travel)));
+    frame.enter += (enter - frame.enter) * ease;
     frame.dark = root.dataset.theme === "dark";
     frame.time += dt;
     scene.animate(frame);
@@ -110,7 +116,7 @@ export function renderArtwork(context: WebGL2RenderingContext, events: AbortCont
     if (!output) continue;
     slots.set(canvas, {
       canvas, output, target: canvas.closest<HTMLElement>(".computer, .project, section")!,
-      frame: { time: 0, x: 0, y: 0, scroll: 0, active: 0, dark: false },
+      frame: { time: 0, x: 0, y: 0, scroll: 0, enter: 0, active: 0, dark: false },
     });
     observer.observe(canvas);
   }

@@ -1,7 +1,7 @@
 import {
   BoxGeometry, BufferGeometry, CanvasTexture, CatmullRomCurve3, DirectionalLight,
   ExtrudeGeometry, Group, HemisphereLight, Material, Mesh, MeshBasicMaterial,
-  MeshStandardMaterial, Object3D, OrthographicCamera, PlaneGeometry, Scene, Shape,
+  MeshStandardMaterial, Object3D, OrthographicCamera, PlaneGeometry, Points, Scene, Shape,
   SRGBColorSpace, TubeGeometry, Vector3,
 } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
@@ -13,6 +13,7 @@ export type Frame = {
   x: number;
   y: number;
   scroll: number;
+  enter: number;
   active: number;
   dark: boolean;
 };
@@ -135,7 +136,7 @@ export class Studio {
     const materials = new Set<Material>();
     const geometries = new Set<BufferGeometry>();
     this.scene.traverse(node => {
-      if (node instanceof Mesh) {
+      if (node instanceof Mesh || node instanceof Points) {
         geometries.add(node.geometry);
         materials.add(node.material);
       }

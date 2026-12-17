@@ -5,6 +5,7 @@ import { animateTechStrip } from "./techStrip";
 import { connectInteractions } from "./interactions";
 import { connectPointer } from "./pointer";
 import { connectArtwork } from "./artwork";
+import { connectKeys } from "./keypad";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,6 +23,46 @@ function animateReading() {
       scrollTrigger: { trigger: row, start: "top 60%", end: "bottom 46%", scrub: 0.2 },
     });
   }
+
+  for (const entry of document.querySelectorAll(".role")) {
+    gsap.fromTo(entry, { "--timeline": "0%" }, {
+      "--timeline": "100%", ease: "none",
+      scrollTrigger: { trigger: entry, start: "top 64%", end: "bottom 54%", scrub: 0.23 },
+    });
+  }
+  gsap.fromTo(".bio em", { "--mark": "0%" }, {
+    "--mark": "100%", ease: "power1.out",
+    scrollTrigger: { trigger: ".bio", start: "top 77%", end: "top 52%", scrub: 0.3 },
+  });
+}
+
+// Use the SVG's own coordinates so the envelope follows the ink at any width.
+function flyLetter() {
+  const path = document.querySelector<SVGPathElement>(".mail-flight path")!;
+  const letter = document.querySelector<HTMLElement>(".letter")!;
+  if (!path.getTotalLength) return;
+  const length = path.getTotalLength();
+  const flight = { progress: 0 };
+  function position() {
+    const { progress } = flight;
+    const point = path.getPointAtLength(progress * length);
+    const next = path.getPointAtLength(progress * length + 2);
+    const tilt = Math.atan2(next.y - point.y, next.x - point.x);
+    letter.style.left = point.x / 10 + "%";
+    letter.style.top = point.y + "%";
+    letter.style.rotate = Math.sin(tilt) * (1 - progress) * 55 + "deg";
+    path.style.strokeDasharray = progress + " 2";
+    path.style.opacity = String(0.8 * (1 - progress ** 5));
+  }
+  gsap.to(flight, {
+    progress: 1, ease: "power1.out", onUpdate: position,
+    scrollTrigger: { trigger: ".contact", start: "top 98%", end: "clamp(top 48%)", scrub: 0.38 },
+  });
+  position();
+  return () => {
+    letter.removeAttribute("style");
+    path.removeAttribute("style");
+  };
 }
 
 function animateArtwork() {
@@ -71,6 +112,8 @@ export function mountScroll() {
     const disconnectIntro = connectIntro();
     const disconnectInteractions = connectInteractions();
     const stopStrip = animateTechStrip();
+    const stopKeys = connectKeys();
+    const stopLetter = flyLetter();
     highlightBio();
     animateReading();
     animateArtwork();
@@ -80,6 +123,12 @@ export function mountScroll() {
       gsap.from(entry, {
         "--trace": 0, ease: "none",
         scrollTrigger: { trigger: entry, start: "top 78%", end: "bottom 60%", scrub: 0.3 },
+      });
+    }
+    for (const milestone of document.querySelectorAll(".milestones article")) {
+      gsap.fromTo(milestone, { "--pulse": 0 }, {
+        "--pulse": 1, ease: "sine.inOut", repeat: 1, yoyo: true,
+        scrollTrigger: { trigger: milestone, start: "top 72%", end: "bottom 48%", scrub: 0.22 },
       });
     }
     gsap.timeline({
@@ -137,6 +186,8 @@ export function mountScroll() {
     return () => {
       observer.disconnect();
       stopStrip();
+      stopKeys();
+      stopLetter?.();
       disconnectIntro();
       disconnectInteractions();
     };

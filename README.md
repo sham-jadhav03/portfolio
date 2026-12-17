@@ -39,6 +39,9 @@ Deploy the contents of `dist/` to a static host. The build script renders the sa
 
 - The **3D** and **Sketch** buttons below the computer switch the artwork throughout the page. The choice is stored locally. Visitors using Sketch, reduced motion or forced colors skip the Three.js download. The illustrations also work without WebGL 2.
 - The computer, project covers and section icons are built from geometry and canvas textures in `src/lib/three/`. The shared renderer draws only visible models, up to 30 frames per second. Hover the computer to type, move the pointer across a cover to turn it, or scroll to change the viewing angle.
+- The pixel waves in Home and Contact use a Three.js point grid with a custom shader in `src/lib/three/wave.ts`. Project covers use their visible position to assemble the folder, draw lines of code, rotate the globe and stack the servers. Scrolling back reverses the motion.
+- The six keys in Technical skills link to the corresponding skill groups. With motion enabled, `src/lib/keypad.ts` updates the display and presses the key for the row at the center of the viewport. Hover or focus a key to preview a group. The same links work without JavaScript.
+- Experience has a scroll-driven timeline. About highlights the opening sentence and milestones. The envelope at Contact follows the SVG path in `src/pages/Contact.tsx` as you scroll.
 - Open the homepage without a fragment to see the intro. Click, scroll or press a key to skip, or use **Replay intro** in the footer. Links such as `/#work` bypass the intro.
 - The pixel smile lives in `index.html`. The handoff to the computer uses the screen position measured in `src/lib/intro.ts` and the keyframes in `src/motion.css`. The segmented bar is decorative.
 - `src/lib/matrix.ts` draws short bursts of falling code on the intro and computer screen. Hover over the computer or focus it with the keyboard to see the effect. On touchscreens it plays once as the computer comes into view.
