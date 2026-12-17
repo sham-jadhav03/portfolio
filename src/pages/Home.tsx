@@ -51,6 +51,7 @@ export default function Home() {
   return (
     <section id="home" aria-labelledby="name">
       <div className="hero container">
+        <canvas className="pixel-wave" data-model="wave" aria-hidden="true" />
         <div className="intro">
           <div className="hero-status mono">
             <span className="status-dot" /> <MatrixLabel>Available for work</MatrixLabel>

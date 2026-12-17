@@ -10,13 +10,35 @@ const groups = [
   { name: "Frontend", Icon: PanelsTopLeft, items: ["React", "Next.js", "Redux Toolkit", "Tailwind CSS", "HTML & CSS", "Canvas API"] },
 ];
 
+const skillId = (name: string) => "skill-" + name.toLowerCase().replaceAll(/[^a-z]+/g, "-");
+
+function SkillKeys() {
+  return (
+    <div className="skill-console">
+      <SectionHeading>Technical skills</SectionHeading>
+      <div className="keypad" role="group" aria-label="Jump to a skill group">
+        <div className="key-display" aria-hidden="true">
+          <span>Skill index</span>
+        </div>
+        <div className="keys">
+          {groups.map(({ name, Icon }, i) => (
+            <a key={name} href={`#${skillId(name)}`} aria-label={name} title={name}>
+              <span><small>0{i + 1}</small><Icon aria-hidden="true" /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function ToolKit() {
   return (
     <section className="container section" id="skills">
-      <SectionHeading>Technical skills</SectionHeading>
+      <SkillKeys />
       <div id="build" className="skills">
         {groups.map(({ name, Icon, items }) => (
-          <div className="skill" key={name}>
+          <div className="skill" key={name} id={skillId(name)} tabIndex={-1}>
             <h3><Icon size={22} aria-hidden="true" />{name}</h3>
             <ul className="tags">
               {items.map((item) => <li key={item}>{item}</li>)}

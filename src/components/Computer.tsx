@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, CornerDownLeft, Terminal } from "lucide-react";
+import { ArrowUpRight, Box, CornerDownLeft, PencilLine, Terminal } from "lucide-react";
 import { GITHUB_URL, RESUME_URL, SECTIONS } from "../data/profile";
 import Dialog from "./Dialog";
 
@@ -68,9 +68,14 @@ export default function Computer() {
         aria-keyshortcuts="Control+k Meta+k"
       >
         <img src="/computer.webp" width="1374" height="1145" alt="" fetchPriority="high" />
+        <canvas data-model="computer" aria-hidden="true" />
         <canvas className="screen-rain" aria-hidden="true" />
         <span className="screen-hint" aria-hidden="true">&gt;<span>_</span></span>
       </button>
+      <div className="art-toggle" role="group" aria-label="Portfolio artwork">
+        <button type="button" data-view="3d" aria-pressed="false"><Box size={14} aria-hidden="true" />3D</button>
+        <button type="button" data-view="sketch" aria-pressed="true"><PencilLine size={14} aria-hidden="true" />Sketch</button>
+      </div>
       {open && <Launcher onClose={() => setOpen(false)} />}
     </>
   );

@@ -9,7 +9,7 @@ export default function About() {
       <div className="about-grid">
         <div className="bio">
           <p>
-            I’m Ghansham, a backend engineer based in India. I’m finishing
+            I’m Ghansham, a <em>backend engineer</em> based in India. I’m finishing
             my information technology degree in 2027.
           </p>
           <p>

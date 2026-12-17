@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { MatrixLabel } from "../components/Brand";
 import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL, X_URL } from "../data/profile";
 
@@ -28,6 +28,17 @@ export default function Contact() {
 
   return (
     <section id="contact" className="contact">
+      <canvas className="pixel-wave" data-model="wave" aria-hidden="true" />
+      <div className="mail-flight" aria-hidden="true">
+        <svg viewBox="0 0 1000 100" preserveAspectRatio="none">
+          <path pathLength="1" vectorEffect="non-scaling-stroke"
+            d="M32 59C93 1 161 91 227 79C301 66 314 15 276 18C227 22 263 103 343 67S441 26 500 50" />
+        </svg>
+        <div className="letter">
+          <Mail strokeWidth={1.5} />
+          <canvas data-model="contact" />
+        </div>
+      </div>
       <div className="container">
         <h2><span className="heading-text">Let’s talk</span><span className="period">.</span></h2>
         <p>I’m open to full-stack, backend, and AI engineering roles.</p>

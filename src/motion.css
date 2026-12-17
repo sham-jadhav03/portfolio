@@ -185,6 +185,34 @@
   transform-origin: top;
 }
 .milestones article + article:not(:last-child)::after { top: 61px; }
+.bio em { font-style: normal; }
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .bio em {
+    background: linear-gradient(color-mix(in srgb, var(--blue) 22%, transparent) 0 0)
+                left 91% / var(--mark, 0%) .44em no-repeat;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .milestones svg {
+    border-radius: 50%;
+    box-shadow: 0 0 0 calc(9px * var(--pulse, 0))
+      color-mix(in srgb, var(--blue) calc(var(--pulse, 0) * 12%), transparent);
+  }
+  .role::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: max(-24px, calc(-3vw - 4px));
+    width: 11px;
+    height: calc(100% + 30px);
+    background:
+      radial-gradient(circle at center, var(--blue) 4px, var(--paper) 4.5px) center top / 11px 11px,
+      linear-gradient(var(--blue) 0 0) center top / 2px var(--timeline, 0%),
+      linear-gradient(var(--rule) 0 0) center top / 2px 100%;
+    background-repeat: no-repeat;
+  }
+  .role:last-child::after { height: 100%; mask-image: linear-gradient(black 55%, transparent); }
+}
 .email-row { width: fit-content; max-width: 100%; margin-inline: auto; }
 .contact-arrow {
   position: absolute;
@@ -212,7 +240,7 @@
 
 /* A blue margin mark follows the current row without moving its contents. */
 :is(.role, .skill, .project.row) { position: relative; --read: 0; }
-:is(.role, .skill, .project.row)::before {
+:is(.skill, .project.row)::before {
   content: "";
   pointer-events: none;
   position: absolute;
@@ -223,7 +251,7 @@
   opacity: var(--read);
   scale: 1 calc(.35 + .65 * var(--read));
 }
-:is(.role, .skill, .project.row) h3 {
+:is(.role, .project.row) h3 {
   color: color-mix(in srgb, var(--blue) calc(var(--read) * 100%), var(--ink));
 }
 .case-cue {

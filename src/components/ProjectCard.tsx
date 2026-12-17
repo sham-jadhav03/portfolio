@@ -31,9 +31,10 @@ interface CardProps {
 export default function ProjectCard({ project, number, compact, onOpen }: CardProps) {
   return (
     <article className={compact ? "project row" : "project tile"}>
-      {!compact && (
+      {project.cover && (
         <div className={`cover ${project.cover}`} aria-hidden="true">
           <span className="cover-art" />
+          <canvas data-model={project.cover} />
           <span className="mono">{project.area}</span>
           <span className="case-cue">View case study <ArrowUpRight size={15} /></span>
         </div>

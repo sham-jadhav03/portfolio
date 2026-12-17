@@ -1,0 +1,113 @@
+/* Static illustrations stay in the layout until their own 3D view has painted. */
+[data-model] {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.emblem { position: relative; flex: none; }
+.emblem [data-model] { width: 164%; height: 164%; inset: -32%; }
+.row .cover, .art-toggle { display: none; }
+.hero .pixel-wave {
+  z-index: -1;
+  left: auto;
+  right: -17%;
+  width: 76%;
+  mask-image: linear-gradient(90deg, transparent, black 24%, black 82%, transparent);
+}
+.contact .pixel-wave {
+  z-index: -1;
+  mask-image: linear-gradient(90deg, black, transparent 34%, transparent 66%, black);
+}
+[data-art="3d"] :is(.hero, .contact):has(.pixel-wave[data-ready])::before { opacity: .35; }
+.mail-flight { display: none; }
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-art] :is([data-model], .cover-art, .emblem svg, .computer img) {
+    transition: opacity .32s ease, transform .35s ease;
+  }
+  [data-art="3d"] [data-model][data-ready] { opacity: 1; }
+  [data-art="3d"] :is(.cover, .emblem):has([data-ready]) :is(.cover-art, svg),
+  [data-art="3d"] .computer:has([data-ready]) img { opacity: 0; }
+  [data-art="3d"] .computer:has([data-ready]) { mix-blend-mode: normal; }
+  [data-art="3d"] .computer:has([data-ready])::after { display: none; }
+  [data-art="3d"] .computer:has([data-ready]) :is(.screen-hint, .screen-rain) { visibility: hidden; }
+  /* The intro measures this element to land on the center of the CRT. */
+  [data-art="3d"] .computer:has([data-ready]) .screen-hint { left: 34%; top: 28%; }
+  [data-art="3d"] .cover [data-model] { translate: 0 calc(var(--art-y, 0%) * .4); }
+  .contact { padding-top: clamp(100px, 10vw, 148px); }
+  .mail-flight {
+    display: block;
+    position: absolute;
+    width: min(100%, 1200px);
+    top: 0;
+    left: 50%;
+    translate: -50%;
+    height: clamp(100px, 10vw, 148px);
+    color: var(--blue);
+    pointer-events: none;
+  }
+  .mail-flight > svg { width: 100%; height: 100%; overflow: visible; }
+  .mail-flight path[pathLength] {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2;
+    stroke-dasharray: 0 2;
+  }
+  .letter {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: clamp(68px, 7vw, 102px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+  }
+  .letter svg { width: 65%; height: 65%; }
+  [data-art="3d"] .letter:has([data-ready]) svg { opacity: 0; }
+  [data-art] .art-toggle {
+    position: absolute;
+    display: inline-flex;
+    bottom: 14px;
+    right: 21%;
+    translate: 50% 0;
+    gap: 2px;
+    padding: 3px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 40px;
+    color: var(--muted);
+    font: 520 12px/1 var(--mono);
+  }
+  .art-toggle button {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 36px;
+    padding: 8px 11px;
+    gap: 6px;
+    transition: color .2s, background-color .2s;
+  }
+  .art-toggle button:hover { color: var(--blue); }
+  .art-toggle button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  @media (max-width: 760px) {
+    .hero { padding-bottom: 72px; }
+    [data-art] .art-toggle { right: 50%; }
+  }
+}
+@media (max-width: 760px) {
+  .emblem [data-model] { width: 148%; height: 148%; inset: -24%; }
+  .hero .pixel-wave {
+    inset: auto -13% 28px auto;
+    width: 126%;
+    height: min(80vw, 380px);
+  }
+  .contact .pixel-wave { mask-image: linear-gradient(90deg, black, transparent 14%, transparent 86%, black); }
+}
