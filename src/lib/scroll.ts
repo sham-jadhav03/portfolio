@@ -4,6 +4,7 @@ import { connectIntro, highlightBio, revealHeading } from "./lettering";
 import { animateTechStrip } from "./techStrip";
 import { connectInteractions } from "./interactions";
 import { connectPointer } from "./pointer";
+import { connectArtwork } from "./artwork";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,8 +29,7 @@ function animateArtwork() {
     "--drift": "9%", ease: "none",
     scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.35 },
   });
-  // Keep the hit area still. The covers are replaced when the layout changes,
-  // so animate variables on the persistent article instead of its children.
+  // Keep the hit area still while animating each cover.
   for (const project of document.querySelectorAll(".project.tile")) {
     gsap.timeline({
       scrollTrigger: { trigger: project, start: "top bottom", end: "center top", scrub: 0.32 },
@@ -44,13 +44,14 @@ function animateArtwork() {
 
 export function mountScroll() {
   const media = gsap.matchMedia();
+  media.add("(prefers-reduced-motion: no-preference) and (forced-colors: none)", connectArtwork);
   media.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
     const events = new AbortController();
     if (!matchMedia("(forced-colors: active)").matches) connectPointer(events.signal);
     for (const project of document.querySelectorAll<HTMLElement>(".project")) {
       project.addEventListener("pointermove", (event) => {
         const cover = project.querySelector<HTMLElement>(".cover");
-        if (!cover || event.pointerType !== "mouse") return;
+        if (!cover || event.pointerType !== "mouse" || !project.classList.contains("tile")) return;
         const rect = cover.getBoundingClientRect();
         const x = event.clientX - rect.left;
         const y = event.clientY - rect.top;

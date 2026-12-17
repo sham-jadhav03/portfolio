@@ -2,7 +2,7 @@
 
 [Public portfolio](https://portfolio.shamdev.workers.dev/) for a full-stack developer focused on backend systems and AI applications.
 
-Built with React, TypeScript, Vite, CSS and GSAP. The production build includes static HTML and hydrates in the browser. Fonts and illustrations are served locally.
+Built with React, TypeScript, Vite, CSS, GSAP and Three.js. The production build includes static HTML and hydrates in the browser. Fonts and illustrations are served locally.
 
 ## Develop
 
@@ -37,6 +37,8 @@ Deploy the contents of `dist/` to a static host. The build script renders the sa
 
 ## Motion
 
+- The **3D** and **Sketch** buttons below the computer switch the artwork throughout the page. The choice is stored locally. Visitors using Sketch, reduced motion or forced colors skip the Three.js download. The illustrations also work without WebGL 2.
+- The computer, project covers and section icons are built from geometry and canvas textures in `src/lib/three/`. The shared renderer draws only visible models, up to 30 frames per second. Hover the computer to type, move the pointer across a cover to turn it, or scroll to change the viewing angle.
 - Open the homepage without a fragment to see the intro. Click, scroll or press a key to skip, or use **Replay intro** in the footer. Links such as `/#work` bypass the intro.
 - The pixel smile lives in `index.html`. The handoff to the computer uses the screen position measured in `src/lib/intro.ts` and the keyframes in `src/motion.css`. The segmented bar is decorative.
 - `src/lib/matrix.ts` draws short bursts of falling code on the intro and computer screen. Hover over the computer or focus it with the keyboard to see the effect. On touchscreens it plays once as the computer comes into view.

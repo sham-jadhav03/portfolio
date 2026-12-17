@@ -1,0 +1,71 @@
+/* Static illustrations stay in the layout until their own 3D view has painted. */
+[data-model] {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.emblem { position: relative; flex: none; }
+.emblem [data-model] { width: 164%; height: 164%; inset: -32%; }
+.row .cover, .art-toggle { display: none; }
+.contact [data-model] {
+  width: clamp(68px, 7vw, 102px);
+  height: auto;
+  aspect-ratio: 1;
+  left: 50%;
+  top: 6px;
+  translate: -50% 0;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-art] :is([data-model], .cover-art, .emblem svg, .computer img) {
+    transition: opacity .32s ease, transform .35s ease;
+  }
+  [data-art="3d"] [data-model][data-ready] { opacity: 1; }
+  [data-art="3d"] :is(.cover, .emblem):has([data-ready]) :is(.cover-art, svg),
+  [data-art="3d"] .computer:has([data-ready]) img { opacity: 0; }
+  [data-art="3d"] .computer:has([data-ready]) { mix-blend-mode: normal; }
+  [data-art="3d"] .computer:has([data-ready])::after { display: none; }
+  [data-art="3d"] .computer:has([data-ready]) :is(.screen-hint, .screen-rain) { visibility: hidden; }
+  /* The intro measures this element to land on the center of the CRT. */
+  [data-art="3d"] .computer:has([data-ready]) .screen-hint { left: 34%; top: 28%; }
+  [data-art="3d"] .cover [data-model] { translate: 0 calc(var(--art-y, 0%) * .4); }
+  .contact { padding-top: clamp(88px, 9vw, 132px); }
+  [data-art] .art-toggle {
+    position: absolute;
+    display: inline-flex;
+    bottom: 14px;
+    right: 21%;
+    translate: 50% 0;
+    gap: 2px;
+    padding: 3px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 40px;
+    color: var(--muted);
+    font: 520 12px/1 var(--mono);
+  }
+  .art-toggle button {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 36px;
+    padding: 8px 11px;
+    gap: 6px;
+    transition: color .2s, background-color .2s;
+  }
+  .art-toggle button:hover { color: var(--blue); }
+  .art-toggle button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  @media (max-width: 760px) {
+    .hero { padding-bottom: 72px; }
+    [data-art] .art-toggle { right: 50%; }
+  }
+}
+@media (max-width: 760px) {
+  .emblem [data-model] { width: 148%; height: 148%; inset: -24%; }
+}

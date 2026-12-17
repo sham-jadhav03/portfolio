@@ -28,6 +28,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="contact">
+      <canvas data-model="contact" aria-hidden="true" />
       <div className="container">
         <h2><span className="heading-text">Let’s talk</span><span className="period">.</span></h2>
         <p>I’m open to full-stack, backend, and AI engineering roles.</p>
