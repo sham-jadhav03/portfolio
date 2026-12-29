@@ -41,7 +41,7 @@ export default function Contact() {
       </div>
       <div className="container">
         <h2><span className="heading-text">Let’s talk</span><span className="period">.</span></h2>
-        <p>I’m open to full-stack, backend, and AI engineering roles.</p>
+        <p>I’m open to backend, applied AI, and full-stack engineering roles.</p>
         <div className="email-row">
           <svg className="contact-arrow" viewBox="0 0 170 104" fill="none" aria-hidden="true">
             <path pathLength="1" d="M6 7C-1 65 38 95 74 71C101 53 76 27 55 48C31 73 83 119 158 61" />

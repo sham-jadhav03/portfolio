@@ -1,50 +1,7 @@
-import { ArrowUpRight, Download, GitMerge, GitPullRequest } from "lucide-react";
+import { Download } from "lucide-react";
 import { SectionHeading } from "../components/Brand";
-import { contributions } from "../data/contributions";
+import { githubActivity } from "../data/contributions";
 import { RESUME_DOWNLOAD_URL } from "../data/profile";
-
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
-});
-
-function OpenSource() {
-  return (
-    <article className="role" id="open-source" aria-labelledby="open-source-title">
-      <div className="source-intro">
-        <h3 id="open-source-title">Open source</h3>
-        <p className="mono">Selected pull requests</p>
-        <p>I work on React interfaces and command-line tools. I also write regression tests for the edge cases I find.</p>
-      </div>
-      <div>
-        {(["merged", "open"] as const).map(status => {
-          const entries = contributions.filter(entry => entry.status === status);
-          const Icon = status === "merged" ? GitMerge : GitPullRequest;
-          if (!entries.length) return null;
-          return (
-            <div key={status} className="contribution-group" data-status={status}>
-              <h4>
-                <Icon size={19} aria-hidden="true" />
-                {status === "merged" ? "Merged" : "Open"} <span>({entries.length})</span>
-              </h4>
-              <ul className="contributions">
-                {entries.map(({ project, repository, number, date, summary }) => (
-                  <li key={`${repository}/${number}`}>
-                    <a href={`https://github.com/${repository}/pull/${number}`} target="_blank" rel="noopener noreferrer">
-                      <strong>{project}</strong>
-                      <span className="pr-link">#{number} <ArrowUpRight size={16} aria-hidden="true" /></span>
-                      <time dateTime={date}>{dateFormat.format(new Date(date))}</time>
-                      <span className="pr-summary">{summary}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
-      </div>
-    </article>
-  );
-}
 
 export default function Experience() {
   return (
@@ -73,7 +30,25 @@ export default function Experience() {
           </p>
         </div>
       </article>
-      <OpenSource />
+      <article className="role" id="open-source" aria-labelledby="open-source-title">
+        <div>
+          <h3 id="open-source-title">Open source &amp; team projects</h3>
+          <p className="mono">Feb 2026 – Present</p>
+        </div>
+        <div>
+          <h4>GitHub contributions</h4>
+          <p>
+            I’ve opened <strong>{githubActivity.opened} pull requests</strong> across
+            public and private repositories. <strong>{githubActivity.merged} have been merged</strong>{" "}
+            and {githubActivity.open} are still open.
+          </p>
+          <p>
+            I fixed a React memory leak in AsyncAPI, added a warning for empty
+            imports in AgentMemory, and wrote regression tests to prevent blank
+            problem reports in Agent Orchestrator.
+          </p>
+        </div>
+      </article>
     </section>
   );
 }

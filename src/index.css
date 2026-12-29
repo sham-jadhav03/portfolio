@@ -205,17 +205,9 @@ h1 {
   font-size: clamp(18px, 1.5vw, 21px);
   letter-spacing: -.022em;
   line-height: 1.5;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .intro-copy strong { font-weight: 620; color: var(--ink); }
-.intro-copy a {
-  color: var(--blue);
-  font-weight: 540;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 36%, transparent);
-  text-underline-offset: .18em;
-}
-.intro-copy a:hover { text-decoration-color: currentColor; }
 .hero-actions { gap: 13px; margin-top: 32px; }
 .social-icons { gap: 4px; margin-left: 9px; padding-left: 17px; position: relative; }
 .social-icons::before { content: ""; position: absolute; left: 0; height: 26px; width: 1px; background: var(--rule); }
@@ -394,39 +386,7 @@ h1 {
 .role h4 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.025em; }
 .role p { margin-top: 10px; max-width: 72ch; color: var(--body); }
 .role .mono { color: var(--muted); }
-.source-intro { max-width: 32ch; }
-.contribution-group + .contribution-group { margin-top: 28px; }
-.contribution-group h4 { display: flex; align-items: center; gap: 8px; }
-.contribution-group h4 span { color: var(--muted); font: 500 14px var(--mono); }
-.contribution-group[data-status="merged"] h4 svg { color: #8042c7; }
-.contribution-group[data-status="open"] h4 svg { color: #087b4a; }
-[data-theme="dark"] .contribution-group[data-status="merged"] h4 svg { color: #c3a1ff; }
-[data-theme="dark"] .contribution-group[data-status="open"] h4 svg { color: #67deb4; }
-.contributions li + li { border-top: 1px solid var(--rule); }
-.contributions a {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 5px 12px;
-  align-items: center;
-  padding-block: 17px;
-}
-.contributions strong { font-size: 17px; font-weight: 600; letter-spacing: -.025em; }
-.contributions time, .pr-link { font: 500 12px/1.5 var(--mono); }
-.contributions time { color: var(--muted); }
-.pr-link { display: inline-flex; align-items: center; gap: 3px; color: var(--blue); }
-.pr-summary { grid-column: 1 / -1; color: var(--body); max-width: 72ch; }
-.contributions a:is(:hover, :focus-visible) strong { color: var(--blue); }
-.contributions a:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
-@media (min-width: 761px) and (min-height: 530px) {
-  .source-intro { position: sticky; align-self: start; top: calc(var(--header-height) + 32px); }
-}
-@media (max-width: 760px) {
-  .source-intro { max-width: none; margin-bottom: 10px; }
-}
-@media (max-width: 480px) {
-  .contributions a { grid-template-columns: 1fr auto; }
-  .contributions time { grid-column: 1 / -1; }
-}
+.role strong { color: var(--ink); font-weight: 600; }
 
 /* Skills, profile and contact */
 .skills, .about-grid { margin-top: 42px; }

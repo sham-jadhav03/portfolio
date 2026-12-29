@@ -1,51 +1,7 @@
-// Dates refer to the merge for completed work and the submission for open PRs.
-export const contributions = [
-  {
-    project: "AsyncAPI",
-    repository: "asyncapi/website",
-    number: 5851,
-    status: "merged",
-    date: "2026-12-28",
-    summary: "Fixed a memory leak by removing the window resize listener when users leave the finance page.",
-  },
-  {
-    project: "AgentMemory",
-    repository: "rohitg00/agentmemory",
-    number: 927,
-    status: "merged",
-    date: "2026-12-22",
-    summary: "Added a CLI warning when an import finds no JSONL logs and explained how to capture future Claude Code sessions.",
-  },
-  {
-    project: "Agent Orchestrator",
-    repository: "OrchestratorInc/agent-orchestrator",
-    number: 2934,
-    status: "merged",
-    date: "2026-09-12",
-    summary: "Made duplicate header buttons secondary so the main actions stand out on an empty project board.",
-  },
-  {
-    project: "Agent Orchestrator",
-    repository: "OrchestratorInc/agent-orchestrator",
-    number: 3002,
-    status: "merged",
-    date: "2026-07-26",
-    summary: "Blocked empty problem reports and added tests for fields containing only spaces.",
-  },
-  {
-    project: "JSON Schema",
-    repository: "json-schema-org/website",
-    number: 2647,
-    status: "open",
-    date: "2026-11-13",
-    summary: "Proposed hiding empty parentheses when a tool’s creator or maintainer has no profile link.",
-  },
-  {
-    project: "JSON Schema",
-    repository: "json-schema-org/website",
-    number: 2636,
-    status: "open",
-    date: "2026-11-07",
-    summary: "Submitted MediaWiki’s JsonForms extension to the tooling catalog with its supported schema drafts.",
-  },
-] as const;
+// Signed-in GitHub search for is:pr author:sham-jadhav03 on 2026-12-29.
+// Includes public and private repositories. Six PRs closed without a merge.
+export const githubActivity = {
+  opened: 66,
+  merged: 56,
+  open: 4,
+} as const;

@@ -21,7 +21,7 @@ export const projects: Project[] = [
     id: "knowledge-base",
     title: "RAG Chatbot",
     year: 2026,
-    area: "AI engineering",
+    area: "Applied AI engineering",
     cover: "folder",
     summary: "Ask questions across 70 PDFs and check the exact source pages. I reduced answer latency by 49.2%.",
     stack: ["Next.js", "Python", "LangGraph", "Redis", "ChromaDB", "Node.js", "MongoDB", "FastAPI", "Gemini"],

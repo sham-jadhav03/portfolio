@@ -27,7 +27,8 @@ Deploy the contents of `dist/` to a static host. The build script renders the sa
 
 - The header, keyboard menu and Contact open the Google Drive preview set by `RESUME_URL` in `src/data/profile.ts`. For future updates, use **Manage versions** in Drive to keep the same link, then check the preview while signed out.
 - The Experience download uses `RESUME_DOWNLOAD_URL` and works without Drive. Replace `public/Ghansham-Jadhav-Resume.pdf` when updating the résumé.
-- Edit the internship in `src/pages/Experience.tsx`. The `#open-source` list uses `src/data/contributions.ts`. Check each pull request on GitHub before changing its status, and replace the submission date with the merge date when it lands. Keep the LinkedIn address in `index.html` in sync with `src/data/profile.ts`.
+- Edit both experience entries in `src/pages/Experience.tsx`. Refresh `src/data/contributions.ts` from GitHub’s `is:pr author:sham-jadhav03` search while signed in as the author. Use the overall count, then add `is:merged` or `is:open` separately for each subtotal. Update the snapshot date and keep private project details out of the examples.
+- Keep the LinkedIn address in `index.html` in sync with `src/data/profile.ts`.
 - Edit the grid, summaries, case studies, source links and demos in `src/data/projects.ts`. The four illustrated covers share `public/projects.webp`. Projects without a cover use a compact row.
 - The introduction and technology strip live in `src/pages/Home.tsx`. Skills are in `ToolKit.tsx`, and education, certification and leadership are in `About.tsx`.
 - Update the production origin in `index.html`, `public/sitemap.xml` and `public/robots.txt` when changing domains.

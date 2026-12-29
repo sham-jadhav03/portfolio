@@ -73,8 +73,7 @@ export default function Home() {
             </span>
           </h1>
           <p className="intro-copy">
-            <strong>Backend engineer</strong> building AI search tools and real‑time
-            workspaces. I contribute to <a href="#open-source">AsyncAPI and AgentMemory</a>.
+            <strong>Backend engineer</strong> building AI search tools and real-time workspaces.
           </p>
           <div className="hero-actions">
             <a className="button primary" href="#work">
