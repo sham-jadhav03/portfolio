@@ -9,6 +9,7 @@ export interface Project {
   stack: string[];
   code?: string;
   demo?: string;
+  release?: { run: string; rehearsal: string };
   cover?: "folder" | "editor" | "globe" | "server";
   challenge: string;
   approach: string;
@@ -20,7 +21,7 @@ export const projects: Project[] = [
     id: "knowledge-base",
     title: "RAG Chatbot",
     year: 2026,
-    area: "AI engineering",
+    area: "Applied AI engineering",
     cover: "folder",
     summary: "Ask questions across 70 PDFs and check the exact source pages. I reduced answer latency by 49.2%.",
     stack: ["Next.js", "Python", "LangGraph", "Redis", "ChromaDB", "Node.js", "MongoDB", "FastAPI", "Gemini"],
@@ -47,14 +48,18 @@ export const projects: Project[] = [
     id: "research",
     title: "ResearchAI",
     year: 2026,
-    area: "AI search",
+    area: "AI search & CI/CD",
     cover: "globe",
-    summary: "Search the live web, ask questions about PDFs, and follow citations as answers stream in.",
-    stack: ["React", "LangChain", "Gemini", "Tavily", "Node.js", "MongoDB", "SSE", "Mistral"],
+    summary: "Search the web and PDFs with live citations. I built a release pipeline that tests the app and scans both Docker images before publishing.",
+    stack: ["Node.js", "LangChain", "Docker", "GitHub Actions", "React", "Gemini", "Tavily", "MongoDB", "SSE", "Mistral", "Playwright", "Trivy"],
     code: `${GITHUB_URL}/ReSearch-AI`,
-    challenge: "Research often means switching between tabs, PDFs, and a chat window to check where a claim came from.",
-    approach: "I connected Tavily search to a LangChain agent. The server streams tokens and tool calls over server-sent events, attaches numbered citations, and keeps the last 10 messages as context.",
-    result: "Readers can check sources as the answer arrives. If the connection drops, the stream can resume without repeating text the reader has already seen.",
+    release: {
+      run: `${GITHUB_URL}/ReSearch-AI/actions/runs/51637315403`,
+      rehearsal: `${GITHUB_URL}/ReSearch-AI/actions/runs/51636209392`,
+    },
+    challenge: "Readers need to check sources as answers stream in. I also needed a way to catch changes that broke either the web app or the API before publishing a release.",
+    approach: "I connected Tavily to a LangChain agent and streamed answers with numbered citations over server-sent events. GitHub Actions runs backend tests and Playwright browser checks, then scans both Docker images with Trivy.",
+    result: "Readers can resume an interrupted answer without duplicate text. I deliberately broke a test and confirmed that both the build and publish jobs were skipped. After the fix, the pipeline published both images to GitHub Container Registry and verified each one by digest.",
   },
   {
     id: "saas",

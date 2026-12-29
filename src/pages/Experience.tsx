@@ -1,11 +1,7 @@
-import { ArrowUpRight, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import { SectionHeading } from "../components/Brand";
+import { githubActivity } from "../data/contributions";
 import { RESUME_DOWNLOAD_URL } from "../data/profile";
-
-const contributions = [
-  { number: 3002, label: "Report validation" },
-  { number: 2934, label: "Empty board actions" },
-];
 
 export default function Experience() {
   return (
@@ -34,26 +30,23 @@ export default function Experience() {
           </p>
         </div>
       </article>
-      <article className="role">
+      <article className="role" id="open-source" aria-labelledby="open-source-title">
         <div>
-          <h3>Agent Orchestrator</h3>
-          <p className="mono">Jul 2026 – Sep 2026</p>
+          <h3 id="open-source-title">Open source &amp; team projects</h3>
+          <p className="mono">Feb 2026 – Present</p>
         </div>
         <div>
-          <h4>Open Source Contributor</h4>
+          <h4>GitHub contributions</h4>
           <p>
-            I fixed a bug that let people submit empty problem reports and added
-            tests for whitespace-only input. I also adjusted the React header
-            so the main actions stand out on an empty board.
+            I’ve opened <strong>{githubActivity.opened} pull requests</strong> across
+            public and private repositories. <strong>{githubActivity.merged} have been merged</strong>{" "}
+            and {githubActivity.open} are still open.
           </p>
-          <div className="contributions">
-            {contributions.map(({ number, label }) => (
-              <a key={number} className="text-link" target="_blank" rel="noopener noreferrer"
-                href={`https://github.com/OrchestratorInc/agent-orchestrator/pull/${number}`}>
-                {label} #{number} <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-            ))}
-          </div>
+          <p>
+            I fixed a React memory leak in AsyncAPI, added a warning for empty
+            imports in AgentMemory, and wrote regression tests to prevent blank
+            problem reports in Agent Orchestrator.
+          </p>
         </div>
       </article>
     </section>

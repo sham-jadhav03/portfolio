@@ -9,17 +9,19 @@ export default function About() {
       <div className="about-grid">
         <div className="bio">
           <p>
-            I’m Ghansham, a <em>backend engineer</em> based in India. I’m finishing
-            my information technology degree in 2027.
+            I’m Ghansham, a backend engineer in India specializing in{" "}
+            <em>applied AI</em>. I’m finishing my information technology degree in 2027.
+          </p>
+          <p>
+            I build search tools that let readers check an AI answer against
+            its sources. My RAG chatbot uses LangGraph and ChromaDB to search
+            70 PDFs and cite the exact pages. In ResearchAI, citations appear
+            as the answer streams in.
           </p>
           <p>
             I like working through what happens when a connection drops.
             For Syncraft, I tested whether three people could edit the same
             canvas offline and see the same result when they reconnected.
-          </p>
-          <p>
-            Right now I’m exploring AI agents with LangGraph, studying distributed
-            systems, and practicing algorithms in Java.
           </p>
           <a className="text-link" href={LEETCODE_URL} target="_blank" rel="noopener noreferrer">
             My LeetCode profile <ArrowUpRight size={16} aria-hidden="true" />
