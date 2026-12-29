@@ -1,11 +1,50 @@
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, Download, GitMerge, GitPullRequest } from "lucide-react";
 import { SectionHeading } from "../components/Brand";
+import { contributions } from "../data/contributions";
 import { RESUME_DOWNLOAD_URL } from "../data/profile";
 
-const contributions = [
-  { number: 3002, label: "Report validation" },
-  { number: 2934, label: "Empty board actions" },
-];
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+});
+
+function OpenSource() {
+  return (
+    <article className="role" id="open-source" aria-labelledby="open-source-title">
+      <div className="source-intro">
+        <h3 id="open-source-title">Open source</h3>
+        <p className="mono">Selected pull requests</p>
+        <p>I work on React interfaces and command-line tools. I also write regression tests for the edge cases I find.</p>
+      </div>
+      <div>
+        {(["merged", "open"] as const).map(status => {
+          const entries = contributions.filter(entry => entry.status === status);
+          const Icon = status === "merged" ? GitMerge : GitPullRequest;
+          if (!entries.length) return null;
+          return (
+            <div key={status} className="contribution-group" data-status={status}>
+              <h4>
+                <Icon size={19} aria-hidden="true" />
+                {status === "merged" ? "Merged" : "Open"} <span>({entries.length})</span>
+              </h4>
+              <ul className="contributions">
+                {entries.map(({ project, repository, number, date, summary }) => (
+                  <li key={`${repository}/${number}`}>
+                    <a href={`https://github.com/${repository}/pull/${number}`} target="_blank" rel="noopener noreferrer">
+                      <strong>{project}</strong>
+                      <span className="pr-link">#{number} <ArrowUpRight size={16} aria-hidden="true" /></span>
+                      <time dateTime={date}>{dateFormat.format(new Date(date))}</time>
+                      <span className="pr-summary">{summary}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+    </article>
+  );
+}
 
 export default function Experience() {
   return (
@@ -34,28 +73,7 @@ export default function Experience() {
           </p>
         </div>
       </article>
-      <article className="role">
-        <div>
-          <h3>Agent Orchestrator</h3>
-          <p className="mono">Jul 2026 – Sep 2026</p>
-        </div>
-        <div>
-          <h4>Open Source Contributor</h4>
-          <p>
-            I fixed a bug that let people submit empty problem reports and added
-            tests for whitespace-only input. I also adjusted the React header
-            so the main actions stand out on an empty board.
-          </p>
-          <div className="contributions">
-            {contributions.map(({ number, label }) => (
-              <a key={number} className="text-link" target="_blank" rel="noopener noreferrer"
-                href={`https://github.com/OrchestratorInc/agent-orchestrator/pull/${number}`}>
-                {label} #{number} <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-        </div>
-      </article>
+      <OpenSource />
     </section>
   );
 }

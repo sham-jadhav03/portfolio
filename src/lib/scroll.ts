@@ -165,9 +165,15 @@ export function mountScroll() {
           }, 0.12);
       } else if (row.matches(".role")) {
         sequence.from(row, { "--rule-width": "0%", duration: 0.75 })
-          .from(row.querySelectorAll("h3, .mono, h4, p:not(.mono), .contributions"), {
+          .from(row.querySelectorAll("h3, .mono, h4, p:not(.mono)"), {
             opacity: 0, y: 17, stagger: 0.065, clearProps: "transform,opacity",
           }, 0.06);
+        for (const link of row.querySelectorAll(".contributions a")) {
+          gsap.from(link, {
+            y: 12, duration: 0.45, ease: "power3.out", clearProps: "transform",
+            scrollTrigger: { trigger: link, start: "top 96%", once: true },
+          });
+        }
       } else if (row.matches(".skill")) {
         sequence.from(row.querySelectorAll("h3, li"), {
           y: 14, opacity: 0, stagger: 0.035, clearProps: "transform,opacity",

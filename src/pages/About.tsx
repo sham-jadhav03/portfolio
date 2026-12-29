@@ -18,8 +18,9 @@ export default function About() {
             canvas offline and see the same result when they reconnected.
           </p>
           <p>
-            Right now I’m exploring AI agents with LangGraph, studying distributed
-            systems, and practicing algorithms in Java.
+            Lately I’ve been working on how I ship ResearchAI. I use Docker
+            Compose to run it locally and GitHub Actions to test and publish
+            the web app and API together.
           </p>
           <a className="text-link" href={LEETCODE_URL} target="_blank" rel="noopener noreferrer">
             My LeetCode profile <ArrowUpRight size={16} aria-hidden="true" />

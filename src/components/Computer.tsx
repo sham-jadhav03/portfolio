@@ -5,6 +5,7 @@ import Dialog from "./Dialog";
 
 const shortcuts = [
   ...SECTIONS.slice(1).map(({ id, label }) => ({ label, href: `#${id}` })),
+  { label: "Open source", href: "#open-source" },
   { label: "Resume", href: RESUME_URL },
   { label: "GitHub", href: GITHUB_URL },
 ];

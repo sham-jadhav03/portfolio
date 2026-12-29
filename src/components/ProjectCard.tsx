@@ -1,10 +1,10 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CircleCheck, FlaskConical } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
 import { projects, type Project } from "../data/projects";
 import Dialog from "./Dialog";
 
-function Links({ project }: { project: Project }) {
-  if (!project.code && !project.demo) return null;
+function Links({ project, details }: { project: Project; details?: boolean }) {
+  if (!project.code && !project.demo && !project.release) return null;
   return (
     <div className="project-links">
       {project.demo && (
@@ -15,6 +15,18 @@ function Links({ project }: { project: Project }) {
       {project.code && (
         <a href={project.code} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`}>
           <SiGithub size={16} aria-hidden="true" /> Code
+        </a>
+      )}
+      {project.release && (
+        <a href={project.release.run} target="_blank" rel="noopener noreferrer"
+          aria-label={`View the successful ${project.title} release on GitHub Actions`}>
+          <CircleCheck size={16} aria-hidden="true" /> Release run
+        </a>
+      )}
+      {details && project.release && (
+        <a href={project.release.rehearsal} target="_blank" rel="noopener noreferrer"
+          aria-label="View the deliberate test failure that blocked publishing on GitHub Actions">
+          <FlaskConical size={16} aria-hidden="true" /> Failure test
         </a>
       )}
     </div>
@@ -96,7 +108,7 @@ export function ProjectDetails({ index, onSelect, onClose }: DetailsProps) {
       <div key={project.id} className="case-copy">
         <p className="mono">{project.area}{project.year && ` · ${project.year}`}</p>
         <h2 id="project-title">{project.title}</h2>
-        <Links project={project} />
+        <Links project={project} details />
         <h3>The problem</h3>
         <p>{project.challenge}</p>
         <h3>How I built it</h3>
